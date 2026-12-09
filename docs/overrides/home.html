@@ -1,5 +1,5 @@
 {#- Landing page of the PINNSeek website. Every number on it is taken from the paper
-    (Results, Introduction and Table 1); the chart and gallery data come from partials/pf_*.html,
+    (Results, Introduction and Extended Data Table 3 of manuscript v4); the chart and gallery data come from partials/pf_*.html,
     which docs are generated from the paper's data. Styles: assets/home/home.css. -#}
 {% extends "main.html" %}
 
@@ -56,7 +56,7 @@
   </div>
   <div class="pfh-wrap">
     <dl class="pfh-stats">
-      <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Superiority</span>18 / 18</a></dt><dd>problems on which the discovered solver has the lowest mean error of five methods</dd></div>
+      <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Superiority</span>17 / 18</a></dt><dd>problems on which the discovered solver has the lowest mean error of five methods</dd></div>
       <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Accuracy</span>16 / 18</a></dt><dd>problems with a mean relative <i>L</i><sup>2</sup> error below 0.1</dd></div>
       <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Efficiency</span>60&ndash;480 s</a></dt><dd>training time per solver, equal for every method</dd></div>
       <div><dt><a class="pfh-stat-a" href="#generalization"><span class="pfh-stat-k">Generalization</span>23 / 30</a></dt><dd>new cases with a mean error below 0.02, retrained from scratch</dd></div>
@@ -266,7 +266,7 @@
         <div class="pfh-bar pfh-bar-main" data-v="0.015"><span>PINNSeek</span><i></i><b>0.015</b></div>
         <div class="pfh-bar" data-v="0.17"><span>A single round with the whole budget</span><i></i><b>0.17</b></div>
         <div class="pfh-bar" data-v="0.20"><span>Without the literature base</span><i></i><b>0.20</b></div>
-        <div class="pfh-bar" data-v="0.44"><span><a class="pfh-ref" href="https://code.claude.com/docs/en/overview" title="Claude Code, Anthropic" target="_blank" rel="noopener noreferrer">Claude Code with web search</a></span><i></i><b>0.44</b></div>
+        <div class="pfh-bar" data-v="0.44"><span><a class="pfh-ref" href="https://code.claude.com/docs/en/overview" title="Claude Code, Anthropic" target="_blank" rel="noopener noreferrer">Claude Code deep research</a></span><i></i><b>0.44</b></div>
         <div class="pfh-bar" data-v="0.66"><span><a class="pfh-ref" href="https://doi.org/10.1038/s41586-026-10658-6" title="Ayg&uuml;n et al. An AI system to help scientists write expert-level empirical software. Nature 654, 909&ndash;916 (2026)" target="_blank" rel="noopener noreferrer">Tree search of ERA</a></span><i></i><b>0.66</b></div>
       </div>
     </div>
@@ -296,7 +296,7 @@
     <header class="pfh-head">
       <p class="pfh-kicker">Superiority &middot; Accuracy &middot; Efficiency</p>
       <h2>More accurate than PINN solvers designed by human experts</h2>
-      <p>The discovered solvers and Scale-PINN, APTS, SPINN and DSGNAR are each trained with five seeds on one NVIDIA RTX A6000 GPU, for the same time per problem, 60 to 480 s.</p>
+      <p>The discovered solvers and Scale-PINN, APTS, SPINN and DSGNAR, each method with the configuration selected from 50 for every problem, are trained with five seeds on one NVIDIA GH200 GPU, for the same time per problem, 60 to 480 s.</p>
     </header>
     <div class="pfh-card pf">
       {% include "partials/pf_overview.html" %}
@@ -307,8 +307,8 @@
       <div class="pfh-result-copy">
         <p class="pfh-kicker">Generalization</p>
         <h3>Solvers carry over to new cases without redesign</h3>
-        <p>Applied to 30 new cases of LDC, BFS, NACA, KF and KS, with other Reynolds numbers, angles of attack, initial conditions and domain lengths and a second airfoil, the solvers retrained from scratch reach a mean error below 0.02 on 23 cases and below 0.05 on 27. <a class="pfh-quiet" href="https://arxiv.org/abs/2602.19475" title="Chiu et al. Scale-PINN: Learning Efficient Physics-Informed Neural Networks through Sequential Correction. arXiv:2602.19475 (2026)" target="_blank" rel="noopener noreferrer">Scale-PINN</a>, trained for the same time, has a higher error on 28 of the 30 (one-sided Mann&ndash;Whitney test, <i>p</i> &le; 0.05).</p>
-        <p>One more discovery round on a new case lowers the error on 15 of the 30 cases.</p>
+        <p>Applied to 30 new cases of LDC, BFS, NACA, KF and KS, with other Reynolds numbers, angles of attack, initial conditions and domain lengths and a second airfoil, the solvers retrained from scratch reach a mean error below 0.02 on 23 cases and below 0.05 on 27. <a class="pfh-quiet" href="https://arxiv.org/abs/2602.19475" title="Chiu et al. Scale-PINN: Learning Efficient Physics-Informed Neural Networks through Sequential Correction. arXiv:2602.19475 (2026)" target="_blank" rel="noopener noreferrer">Scale-PINN</a>, trained for the same time, has a higher error on 28 of the 30 (one-sided Mann&ndash;Whitney test, false discovery rate 0.05).</p>
+        <p>One more discovery round on a new case lowers the error on 12 of the 30 cases and raises it significantly on none.</p>
       </div>
       <div class="pfh-fig" id="fig-gen" data-res="{{ 'assets/home/res/' | url }}"><img src="{{ 'assets/home/fig2.webp' | url }}" alt="Discovered PINN solvers on new cases of five problems" loading="lazy"></div>
     </div>
@@ -319,11 +319,11 @@
         <h3>Atmospheric transport and fluid dynamics</h3>
         <p>Smoke transport from the 2023 wildfires in Quebec with reanalysis winds and fire emissions, the vortex street behind a cylinder in the DFG 2D-3 benchmark, and the three-dimensional flow over the ONERA M6 wing.</p>
         <ul class="pfh-apps">
-          <li><a href="{{ 'problems/smoke.html' | url }}">Smoke</a><b>0.064</b><span>in 180 s, against 0.32</span></li>
-          <li><a href="{{ 'problems/cyl.html' | url }}">Cyl</a><b>0.023</b><span>in 300 s, against 0.48</span></li>
-          <li><a href="{{ 'problems/wing3d.html' | url }}">Wing3D</a><b>0.032</b><span>in 480 s, against 0.047</span></li>
+          <li><a href="{{ 'problems/smoke.html' | url }}">Smoke</a><b>0.064</b><span>in 180 s, against 0.27</span></li>
+          <li><a href="{{ 'problems/cyl.html' | url }}">Cyl</a><b>0.023</b><span>in 300 s, against 0.43</span></li>
+          <li><a href="{{ 'problems/wing3d.html' | url }}">Wing3D</a><b>0.029</b><span>in 480 s, against 0.038</span></li>
         </ul>
-        <p class="pfh-small">Mean error over five seeds, against the best of the four state-of-the-art methods.</p>
+        <p class="pfh-small">Mean error over five seeds, against the best of the four expert-designed methods.</p>
       </div>
       <div class="pfh-fig" id="fig-apps" data-res="{{ 'assets/home/res/' | url }}"><img src="{{ 'assets/home/fig3.webp' | url }}" alt="Discovered PINN solvers on three applications" loading="lazy"></div>
     </div>
@@ -343,7 +343,7 @@
       <div class="pfh-result-copy">
         <p class="pfh-kicker">Ablations</p>
         <h3>Knowledge and agency drive the accuracy</h3>
-        <p>Under the same agent model, task and GPU budget, runs without the literature base end at a geometric mean error of 0.20 on LDC, against 0.015 for PINNSeek. A single round with the whole budget ends at 0.17, the tree search of ERA at 0.66 and Claude Code with web search at 0.44.</p>
+        <p>Under the same agent model, task and GPU budget, runs without the literature base end at a geometric mean error of 0.20 on LDC, against 0.015 for PINNSeek. A single round with the whole budget ends at 0.17, the tree search of ERA at 0.66 and Claude Code deep research at 0.44.</p>
       </div>
       <div class="pfh-fig" id="fig-abl" data-res="{{ 'assets/home/res/' | url }}"><img src="{{ 'assets/home/fig5.webp' | url }}" alt="Knowledge and agency as the drivers of discovery on LDC and KS" loading="lazy"></div>
     </div>

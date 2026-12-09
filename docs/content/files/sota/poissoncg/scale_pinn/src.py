@@ -390,7 +390,7 @@ def main(ER, ER_xx, weight_bc, max_lr, exponent, max_iters, seed, gpu):
     runtime = 0
     train_iters = 0
 
-    while (train_iters <= max_iters):    # [sota patch] the 300 s guard is the
+    while (train_iters <= max_iters) and __import__("hpo_rt").alive():    # [sota patch] the 300 s guard is the
                                          # benchmark's job, not the notebook's
         # mini-batch update
         start = time.time()

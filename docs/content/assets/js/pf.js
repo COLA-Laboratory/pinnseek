@@ -325,7 +325,7 @@
       return n === file ? "<b>" + esc(n) + "</b>" : "<a href='#' data-f='" + esc(n) + "'>" + esc(n) + "</a>";
     }).join(" · ");
     openFile(base + file, method + " on " + problem + " / " + file,
-             "Driver of " + method + " for Table 1. Files: " + links, true);
+             "Driver of " + method + " for Extended Data Table 3. Files: " + links, true);
     document.querySelectorAll("#viewer .viewer-meta [data-f]").forEach(function (a) {
       a.addEventListener("click", function (ev) {
         ev.preventDefault();

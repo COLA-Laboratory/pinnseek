@@ -70,7 +70,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     cfg = prob.make_config(seed)
     cfg.cache_dir = str(HERE / ".cache" / "jax")
 
-    results = trainer_capped.train(prob.PoissonCGProblem, cfg,
+    results = __import__("hpo_rt").dsgnar_train(trainer_capped.train, prob.PoissonCGProblem, cfg,
                                    max_global_steps=int(steps))
 
     slabs = results["slab_models"]          # steady: exactly one entry

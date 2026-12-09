@@ -77,7 +77,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     cfg = wavems_problem.make_config(seed)
     cfg.cache_dir = str(HERE / ".cache" / "jax")
 
-    results = trainer_capped.train(wavems_problem.WaveMSProblem, cfg,
+    results = __import__("hpo_rt").dsgnar_train(trainer_capped.train, wavems_problem.WaveMSProblem, cfg,
                                    max_global_steps=int(steps))
 
     slabs = results["slab_models"]          # [(t0, t1, params, static), ...]

@@ -90,12 +90,13 @@ def _u_targets_from_model(
     spatial_coords: Array,   # (n, n_spatial) — x only, or [x, y]
     t0: float,
 ) -> Array:                  # (n, out_dim)
+    prev_params, spatial_coords, _dt = __import__("hpo_rt").dsgnar_same_precision(prev_params, spatial_coords)   # [E04 compat] one precision for the handover
     model = eqx.combine(prev_params, prev_static)
 
     t_col  = jnp.full((spatial_coords.shape[0], 1), t0)
     coords = jnp.concatenate([spatial_coords, t_col], axis=1)  # (n, n_spatial+1)
 
-    return jax.jit(jax.vmap(model))(coords)
+    return jax.jit(jax.vmap(model))(coords).astype(_dt)   # [E04 compat]
 
 
 def _u_targets_from_model_t(
@@ -104,6 +105,7 @@ def _u_targets_from_model_t(
     spatial_coords: Array,   # (n, n_spatial) — x only, or [x, y]
     t0: float,
 ) -> Array:                  # (n, out_dim)
+    prev_params, spatial_coords, _dt = __import__("hpo_rt").dsgnar_same_precision(prev_params, spatial_coords)   # [E04 compat] one precision for the handover
     model = eqx.combine(prev_params, prev_static)
 
     def compute_u_t_single(x):
@@ -113,7 +115,7 @@ def _u_targets_from_model_t(
             return model(coords)[0]  # Extract scalar from output
         return jax.grad(model_at_x)(t0)
 
-    return jax.jit(jax.vmap(compute_u_t_single))(spatial_coords)[:, None]  # Reshape to (n, 1)
+    return jax.jit(jax.vmap(compute_u_t_single))(spatial_coords)[:, None].astype(_dt)  # [E04 compat]
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Generalised condition builder
@@ -658,7 +660,7 @@ def train(problem_class, config, max_global_steps=None):   # [sota patch] cap
 
                 # [sota patch] hard cap on real optimiser steps
                 if (max_global_steps is not None and not is_dry_run
-                        and global_step >= max_global_steps):
+                        and (global_step >= max_global_steps or __import__("hpo_rt").past_deadline())):
                     budget_exhausted = True
                     pass_exit   = True
                     exit_reason = f"step budget ({max_global_steps}) exhausted"

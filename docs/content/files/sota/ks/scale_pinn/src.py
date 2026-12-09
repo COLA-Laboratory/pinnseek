@@ -256,7 +256,7 @@ def main(ER, ER_xx, weight_ic, weight_bc, max_lr, exponent, max_iter, seed, gpu)
     store_nnws = []
     store_nnws.append([0, format_params_fn(params)])
 
-    while (train_iters <= max_iters) and (runtime < 10000):
+    while (train_iters <= max_iters) and __import__("hpo_rt").alive() and (runtime < 10000):
         # mini-batch update
         start = time.time()
         key1, key2, rng = random.split(rng, 3) # update random generator

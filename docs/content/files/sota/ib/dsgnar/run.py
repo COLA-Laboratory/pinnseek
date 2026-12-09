@@ -79,7 +79,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     cfg = ib_problem.make_config(seed)
     cfg.cache_dir = str(HERE / ".cache" / "jax")
 
-    results = trainer_capped.train(ib_problem.InviscidBurgersProblem, cfg,
+    results = __import__("hpo_rt").dsgnar_train(trainer_capped.train, ib_problem.InviscidBurgersProblem, cfg,
                                    max_global_steps=int(steps))
 
     slabs = results["slab_models"]          # [(t0, t1, params, static), ...]

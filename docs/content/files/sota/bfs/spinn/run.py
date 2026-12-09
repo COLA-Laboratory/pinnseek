@@ -194,7 +194,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     key, subkey = jax.random.split(key)
     train_data = generate_train_data(subkey)
 
-    for e in trange(1, int(steps) + 1):
+    for e in __import__("hpo_rt").steps(trange(1, int(steps) + 1)):
         if e % 100 == 0:
             key, subkey = jax.random.split(key)
             train_data = generate_train_data(subkey)

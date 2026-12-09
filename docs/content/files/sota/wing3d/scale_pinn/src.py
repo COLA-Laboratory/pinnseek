@@ -388,7 +388,7 @@ def main(ER, ER_xx, weight_bc, batch, max_lr, exponent, max_iter, seed, gpu):
     runtime = 0
     train_iters = 0
 
-    while (train_iters <= max_iters):    # [sota patch] the wall-clock guard is
+    while (train_iters <= max_iters) and __import__("hpo_rt").alive():    # [sota patch] the wall-clock guard is
                                          # the benchmark's job, not the notebook's
         start = time.time()
         keys = random.split(rng, 6)

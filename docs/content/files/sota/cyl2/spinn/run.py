@@ -340,7 +340,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     key, subkey = jax.random.split(key)
     train_data = generate_train_data(subkey)
 
-    for e in range(1, int(steps) + 1):
+    for e in __import__("hpo_rt").steps(range(1, int(steps) + 1)):
         loss, gradient = apply_model_spinn(apply_fn, params, *train_data)
         params, state = update_model(optim, gradient, params, state)
         if e % 10000 == 0:

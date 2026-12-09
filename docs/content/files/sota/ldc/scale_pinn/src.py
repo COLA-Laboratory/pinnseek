@@ -355,7 +355,7 @@ def main(ER, ER_xx, weight_bc, max_lr, exponent, max_iters, seed, gpu):
     x_ref_ghia, y_ref_ghia = jnp.vstack([x_ghia, jnp.ones_like(x_ghia) *0.5]).T, jnp.vstack([jnp.ones_like(y_ghia) *0.5, y_ghia]).T
     v_ref_ghia, u_ref_ghia = v_ghia.v.values, u_ghia.u.values  
 
-    while (train_iters <= max_iters) and (runtime < 300):
+    while (train_iters <= max_iters) and __import__("hpo_rt").alive() and (runtime < 300):
         # mini-batch update
         start = time.time()
         key1, key2, rng = random.split(rng, 3) # update random generator

@@ -158,4 +158,9 @@ body:has(.pf.case) .pf .lightbox { background: rgba(21, 18, 15, .85); }
   .pf .disc-pop { position: static; display: none; width: auto !important; max-width: none; margin-top: 8px; }
   .pf .disc-pop.on { display: block; }
 }
-
+/* v4 tables in a problem definition */
+.pf .definition figure.table-wrap { margin: 16px 0 20px; }
+.pf .definition figure.table-wrap table { font-size: 13px; display: table; width: 100%; margin: 0; }
+.pf .definition figure.table-wrap .md-typeset__scrollwrap { margin: 0; }
+.pf .definition figure.table-wrap .md-typeset__table { padding: 0; display: block; }
+.pf .definition figure.table-wrap figcaption { margin: 0; padding: 8px 12px 10px; border-top: 1px solid var(--line); max-width: none; font-style: normal; text-align: left; font-size: 13px; }

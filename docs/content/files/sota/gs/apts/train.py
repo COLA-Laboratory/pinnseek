@@ -46,7 +46,7 @@ def train_time_window(config, model, evaluator, logger, samplers, t_star, mesh, 
     print("Waiting for JIT...")
     init_state = model.state  # Initialize prev_state for pseudo-time weights update
 
-    for step in range(config.training.max_steps):
+    for step in __import__("hpo_rt").steps(range(config.training.max_steps)):
         batch = {}
         for key, sampler in samplers.items():
             # [sota patch] condition inverted to match the same construct in

@@ -37,7 +37,7 @@ def train_one_time_window(config, model, evaluator, logger, sampler, u0, u_star,
     step_offset = (window_idx - 1) * config.training.max_steps
     print("Waiting for JIT...")
     init_state = model.state  # Initialize prev_state for pseudo-time weights update
-    for step in range(config.training.max_steps):
+    for step in __import__("hpo_rt").steps(range(config.training.max_steps)):
         # Sample mini-batch
         batch = next(sampler)
 

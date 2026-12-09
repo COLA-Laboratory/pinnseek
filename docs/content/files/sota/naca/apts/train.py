@@ -62,7 +62,7 @@ def train_and_evaluate(config):
         fixed_batch = next(res_sampler)
 
     init_state = model.state  # Initialize prev_state for pseudo-time weights update
-    for step in range(config.training.max_steps):
+    for step in __import__("hpo_rt").steps(range(config.training.max_steps)):
         batch = next(res_sampler) if config.training.random_sampling else fixed_batch
         model.state, loss, loss_dict = model.step(model.state, batch)
 

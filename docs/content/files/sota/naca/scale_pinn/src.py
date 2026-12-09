@@ -428,7 +428,7 @@ def main(ER, ER_xx, weight_bc, batch, max_lr, exponent, max_iter, seed, gpu):
     train_iters = 0
     
     store = []
-    while (train_iters <= max_iters):
+    while (train_iters <= max_iters) and __import__("hpo_rt").alive():
         # mini-batch update
         start = time.time()
         key1, key2, key3, key4, key5, key6, rng = random.split(rng, 7) # update random generator

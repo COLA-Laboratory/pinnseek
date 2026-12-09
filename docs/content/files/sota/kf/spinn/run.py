@@ -185,7 +185,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     state = optim.init(params)
     tc, xc, yc = tc_mult[0], xc_mult[0], yc_mult[0]
 
-    for e in trange(1, int(steps) + 1):
+    for e in __import__("hpo_rt").steps(trange(1, int(steps) + 1)):
         if e % OFFSET_ITER == 0:
             i = (e // OFFSET_ITER) % OFFSET_NUM
             tc, xc, yc = tc_mult[i], xc_mult[i], yc_mult[i]

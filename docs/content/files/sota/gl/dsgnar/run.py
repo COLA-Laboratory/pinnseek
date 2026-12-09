@@ -75,7 +75,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
     cfg = gl_problem.make_config(seed)
     cfg.cache_dir = str(HERE / ".cache" / "jax")
 
-    results = trainer_capped.train(gl_problem.GinzburgLandauProblem, cfg,
+    results = __import__("hpo_rt").dsgnar_train(trainer_capped.train, gl_problem.GinzburgLandauProblem, cfg,
                                    max_global_steps=int(steps))
 
     slabs = results["slab_models"]          # [(t0, t1, params, static), ...]
