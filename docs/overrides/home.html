@@ -14,7 +14,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
   <script defer src="{{ 'assets/js/pf.js' | url }}"></script>
   <script defer src="{{ 'assets/home/home.js' | url }}"></script>
-  <script defer src="{{ 'assets/home/herofield.js' | url }}"></script>
   <script defer src="{{ 'assets/home/ka.js' | url }}"></script>
   <script defer src="{{ 'assets/home/results.js' | url }}"></script>
   <script defer src="{{ 'assets/home/ring.js' | url }}"></script>
@@ -28,7 +27,7 @@
 
 <!-- ============================================================ hero -->
 <section class="pfh-hero">
-  <div class="pfh-wrap pfh-hero-grid">
+  <div class="pfh-wrap pfh-hero-grid pfh-hero-solo">
     <div class="pfh-hero-copy">
       <h1>Discover accurate and efficient <span class="pfh-ember">PINN solvers</span>, autonomously</h1>
       <p class="pfh-lede">PINNSeek, a knowledge-centric agent system for the autonomous discovery of physics-informed neural network (PINN) solvers, pairs two knowledge bases with a coding agent that has agency over their use. The literature base distills human-verified knowledge from the PINN literature, and the experience base accumulates task-specific knowledge during discovery.</p>
@@ -36,28 +35,11 @@
         <a class="pfh-btn pfh-btn-primary" href="{{ config.extra.apply_url }}" target="_blank" rel="noopener">Apply for a trial</a>
       </div>
     </div>
-    <figure class="pfh-hero-pinn" id="hero-field" data-base="{{ 'assets/home/fields/' | url }}" data-pages="{{ 'problems/' | url }}">
-      <p class="pfh-pinn-k">Predicted by a discovered PINN solver</p>
-      <!-- the predictions of five discovered solvers as a marble in ink, the equation under the cursor below it (herofield.js);
-           the video of Cyl and its equations without WebGL 2 -->
-      <div class="pfh-hf-art"><canvas role="img" aria-label="The predictions of the discovered PINN solvers of Cyl, GL, KF, GS and RT, drawn together as marbled ink"></canvas>
-        <div class="pfh-hf-eqs" aria-hidden="true"></div></div>
-      <div class="pfh-pinn-media" tabindex="0" aria-describedby="pinn-info">
-        <video muted loop playsinline preload="none" poster="{{ 'assets/home/cyl_pinn_poster.webp' | url }}" width="962" height="248">
-          <source src="{{ 'assets/home/cyl_pinn.mp4' | url }}" type="video/mp4"></video>
-        <div class="pfh-pinn-info" id="pinn-info">
-          <b>Cyl: flow past a cylinder</b>
-          <span>Vorticity of the flow behind the cylinder, <i>t</i> from 0 to 1.2, <i>&nu;</i> = 10<sup>&minus;3</sup>, from the cylinder to <i>x</i> = 1.6</span>
-          <span>Predicted by the best solver of the Cyl discovery run, found in round 8</span>
-        </div>
-      </div>
-      <div class="pfh-math pfh-pinn-eq" data-tex="\begin{aligned}\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}&amp;=-\frac{\partial p}{\partial x}+\nu\left(\frac{\partial^{2} u}{\partial x^{2}}+\frac{\partial^{2} u}{\partial y^{2}}\right)\\ \frac{\partial v}{\partial t}+u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y}&amp;=-\frac{\partial p}{\partial y}+\nu\left(\frac{\partial^{2} v}{\partial x^{2}}+\frac{\partial^{2} v}{\partial y^{2}}\right)\\ \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}&amp;=0\end{aligned}"></div>
-    </figure>
   </div>
   <div class="pfh-wrap">
     <dl class="pfh-stats">
-      <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Superiority</span>17 / 18</a></dt><dd>problems on which the discovered solver has the lowest mean error of five methods</dd></div>
-      <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Accuracy</span>16 / 18</a></dt><dd>problems with a mean relative <i>L</i><sup>2</sup> error below 0.1</dd></div>
+      <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Superiority</span>18 / 18</a></dt><dd>problems on which the discovered solver has the lowest mean error of five methods</dd></div>
+      <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Accuracy</span>15 / 18</a></dt><dd>problems with a mean relative <i>L</i><sup>2</sup> error below 0.1</dd></div>
       <div><dt><a class="pfh-stat-a" href="#results"><span class="pfh-stat-k">Efficiency</span>60&ndash;480 s</a></dt><dd>training time per solver, equal for every method</dd></div>
       <div><dt><a class="pfh-stat-a" href="#generalization"><span class="pfh-stat-k">Generalization</span>23 / 30</a></dt><dd>new cases with a mean error below 0.02, retrained from scratch</dd></div>
     </dl>
@@ -158,7 +140,7 @@
         <li>Before each round it hashes every file that the round must leave unchanged, and checks the hashes after the agent exits. The ledger of the current round may only grow.</li>
         <li>Every check is stored, and an audit of a run lists any violation.</li>
       </ul>
-      <p class="kp-note">The runs of the paper use Claude Code with Claude Opus 4.8.</p>
+      <p class="kp-note">The runs of the paper use Claude Code, with Claude Opus 4.8 on LDC, KS and NACA and Claude Opus 5 on the other 15 problems.</p>
     </template>
 
     <template id="ka-tpl-eval">
@@ -296,7 +278,7 @@
     <header class="pfh-head">
       <p class="pfh-kicker">Superiority &middot; Accuracy &middot; Efficiency</p>
       <h2>More accurate than PINN solvers designed by human experts</h2>
-      <p>The discovered solvers and Scale-PINN, APTS, SPINN and DSGNAR, each method with the configuration selected from 50 for every problem, are trained with five seeds on one NVIDIA GH200 GPU, for the same time per problem, 60 to 480 s.</p>
+      <p>The discovered solvers and Scale-PINN, APTS, SPINN and DSGNAR, each method with the configuration selected from 50 for every problem, are trained with five seeds on NVIDIA RTX A6000 GPUs, for the same time per problem, 60 to 480 s.</p>
     </header>
     <div class="pfh-card pf">
       {% include "partials/pf_overview.html" %}
@@ -307,8 +289,8 @@
       <div class="pfh-result-copy">
         <p class="pfh-kicker">Generalization</p>
         <h3>Solvers carry over to new cases without redesign</h3>
-        <p>Applied to 30 new cases of LDC, BFS, NACA, KF and KS, with other Reynolds numbers, angles of attack, initial conditions and domain lengths and a second airfoil, the solvers retrained from scratch reach a mean error below 0.02 on 23 cases and below 0.05 on 27. <a class="pfh-quiet" href="https://arxiv.org/abs/2602.19475" title="Chiu et al. Scale-PINN: Learning Efficient Physics-Informed Neural Networks through Sequential Correction. arXiv:2602.19475 (2026)" target="_blank" rel="noopener noreferrer">Scale-PINN</a>, trained for the same time, has a higher error on 28 of the 30 (one-sided Mann&ndash;Whitney test, false discovery rate 0.05).</p>
-        <p>One more discovery round on a new case lowers the error on 12 of the 30 cases and raises it significantly on none.</p>
+        <p>Applied to 30 new cases of LDC, BFS, NACA, KF and KS, with other Reynolds numbers, angles of attack, initial conditions and domain lengths and a second airfoil, the solvers retrained from scratch reach a mean error below 0.02 on 23 cases and below 0.05 on 27. <a class="pfh-quiet" href="https://arxiv.org/abs/2602.19475" title="Chiu et al. Scale-PINN: Learning Efficient Physics-Informed Neural Networks through Sequential Correction. arXiv:2602.19475 (2026)" target="_blank" rel="noopener noreferrer">Scale-PINN</a>, trained for the same time, has a higher mean error on all 30, significantly on 29 (one-sided Mann&ndash;Whitney test, false discovery rate 0.05).</p>
+        <p>One more discovery round on a new case lowers the error significantly on 8 of the 30 cases and raises it significantly on none.</p>
       </div>
       <div class="pfh-fig" id="fig-gen" data-res="{{ 'assets/home/res/' | url }}"><img src="{{ 'assets/home/fig2.webp' | url }}" alt="Discovered PINN solvers on new cases of five problems" loading="lazy"></div>
     </div>
@@ -319,9 +301,9 @@
         <h3>Atmospheric transport and fluid dynamics</h3>
         <p>Smoke transport from the 2023 wildfires in Quebec with reanalysis winds and fire emissions, the vortex street behind a cylinder in the DFG 2D-3 benchmark, and the three-dimensional flow over the ONERA M6 wing.</p>
         <ul class="pfh-apps">
-          <li><a href="{{ 'problems/smoke.html' | url }}">Smoke</a><b>0.064</b><span>in 180 s, against 0.27</span></li>
-          <li><a href="{{ 'problems/cyl.html' | url }}">Cyl</a><b>0.023</b><span>in 300 s, against 0.43</span></li>
-          <li><a href="{{ 'problems/wing3d.html' | url }}">Wing3D</a><b>0.029</b><span>in 480 s, against 0.038</span></li>
+          <li><a href="{{ 'problems/smoke.html' | url }}">Smoke</a><b>0.064</b><span>in 180 s, against 0.47</span></li>
+          <li><a href="{{ 'problems/cyl.html' | url }}">Cyl</a><b>0.022</b><span>in 300 s, against 0.43</span></li>
+          <li><a href="{{ 'problems/wing3d.html' | url }}">Wing3D</a><b>0.032</b><span>in 480 s, against 0.047</span></li>
         </ul>
         <p class="pfh-small">Mean error over five seeds, against the best of the four expert-designed methods.</p>
       </div>
@@ -332,7 +314,7 @@
       <div class="pfh-result-copy">
         <p class="pfh-kicker">Inside a discovery</p>
         <h3>The agent builds on literature knowledge and on its own experience</h3>
-        <p>Across three runs each on LDC and KS, the largest advances come when a technique enters the solver. Of the 44 components of the six final solvers, 17 are taken from the literature base unchanged, 13 are adapted from it and 14 do not come from it.</p>
+        <p>Across three runs each on LDC and KS, the largest advances come when a technique enters the solver. Of the 44 components of the six final solvers, 30 follow or adapt techniques of the notes they cite.</p>
         <p>The experience base accumulates what each round finds, and the agent revises it as the solver changes.</p>
         <p>Independent agents reach similar accuracy along different paths.</p>
       </div>

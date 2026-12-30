@@ -106,7 +106,7 @@ def train(*, steps: int, seed: int, gpu: str) -> dict:
         orig = dict(max_steps=int(cfg.training.max_steps),
                     warmup_steps=int(cfg.optim.warmup_steps),
                     decay_steps=int(cfg.optim.decay_steps))
-        __import__("hpo_rt").apply_apts(cfg)   # [E04 hook] hyperparameter overrides; no-op unconfigured
+        __import__("hpo_rt").apply_apts(cfg)   # [hpo hook] hyperparameter overrides; no-op unconfigured
         cfg.training.max_steps = steps
         cfg.optim.warmup_steps = max(int(round(orig["warmup_steps"] * scale)), 1)
         cfg.optim.decay_steps = max(int(round(orig["decay_steps"] * scale)), 1)

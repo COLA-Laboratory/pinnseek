@@ -90,13 +90,13 @@ def _u_targets_from_model(
     spatial_coords: Array,   # (n, n_spatial) — x only, or [x, y]
     t0: float,
 ) -> Array:                  # (n, out_dim)
-    prev_params, spatial_coords, _dt = __import__("hpo_rt").dsgnar_same_precision(prev_params, spatial_coords)   # [E04 compat] one precision for the handover
+    prev_params, spatial_coords, _dt = __import__("hpo_rt").dsgnar_same_precision(prev_params, spatial_coords)   # [hpo compat] one precision for the handover
     model = eqx.combine(prev_params, prev_static)
 
     t_col  = jnp.full((spatial_coords.shape[0], 1), t0)
     coords = jnp.concatenate([spatial_coords, t_col], axis=1)  # (n, n_spatial+1)
 
-    return jax.jit(jax.vmap(model))(coords).astype(_dt)   # [E04 compat]
+    return jax.jit(jax.vmap(model))(coords).astype(_dt)   # [hpo compat]
 
 
 def _u_targets_from_model_t(
@@ -105,7 +105,7 @@ def _u_targets_from_model_t(
     spatial_coords: Array,   # (n, n_spatial) — x only, or [x, y]
     t0: float,
 ) -> Array:                  # (n, out_dim)
-    prev_params, spatial_coords, _dt = __import__("hpo_rt").dsgnar_same_precision(prev_params, spatial_coords)   # [E04 compat] one precision for the handover
+    prev_params, spatial_coords, _dt = __import__("hpo_rt").dsgnar_same_precision(prev_params, spatial_coords)   # [hpo compat] one precision for the handover
     model = eqx.combine(prev_params, prev_static)
 
     def compute_u_t_single(x):
@@ -115,7 +115,7 @@ def _u_targets_from_model_t(
             return model(coords)[0]  # Extract scalar from output
         return jax.grad(model_at_x)(t0)
 
-    return jax.jit(jax.vmap(compute_u_t_single))(spatial_coords)[:, None].astype(_dt)  # [E04 compat]
+    return jax.jit(jax.vmap(compute_u_t_single))(spatial_coords)[:, None].astype(_dt)  # [hpo compat]
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Generalised condition builder

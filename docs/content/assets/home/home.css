@@ -642,56 +642,6 @@ html { scroll-behavior: smooth; }
 .pfh-ka-close { z-index: 2; top: 8px; right: 10px; background: #221d19; }
 .pfh-ka-panel-body { padding-top: 0; margin: 0 4px 8px 0; scrollbar-width: thin; scrollbar-color: rgba(246, 178, 107, .35) transparent; }
 
-/* hero: the vortex street behind the cylinder of the Cyl problem (reference solution, t = 1.2) as a faint band */
-.pfh-hero { position: relative; overflow: hidden; }
-.pfh-hero::before { content: ""; position: absolute; left: -10%; width: 120%; top: 47%; aspect-ratio: 1710 / 420; transform: translateY(-50%);
-  background: url("cyl_bg.webp") left center / 100% 100% no-repeat; opacity: .38; pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); }
-.pfh-hero > .pfh-wrap { position: relative; z-index: 1; }
-/* each section carries faint fields of the benchmark problems (reference solutions; tools/section_bgs.py), the
-   images fade at their edges, so tall sections hold several at alternating sides */
-#knowledge-and-agency, #quick-start, #results, #benchmark, #dashboard, #paper { position: relative; overflow: hidden; }
-#knowledge-and-agency > .pfh-wrap, #quick-start > .pfh-wrap, #results > .pfh-wrap, #benchmark > .pfh-wrap,
-#dashboard > .pfh-wrap, #paper > .pfh-wrap { position: relative; z-index: 1; }
-#knowledge-and-agency::before, #quick-start::before, #results::before, #benchmark::before, #dashboard::before, #paper::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; opacity: .55; }
-#knowledge-and-agency::before {                            /* the Kolmogorov flow of the loop */
-  background-image: url("bg/kf.webp"), url("bg/kf.webp");
-  background-size: 1300px auto, 980px auto;
-  background-position: center top -420px, right -380px bottom -300px; }
-#quick-start::before {                                     /* Rayleigh-Taylor, KdV */
-  background-image: url("bg/rt.webp"), url("bg/kdv.webp");
-  background-size: 620px auto, 1300px auto;
-  background-position: right -150px top -260px, left -420px bottom -230px; }
-#results::before {                                         /* Ginzburg-Landau, KS, LDC, smoke */
-  background-image: url("bg/gl.webp"), url("bg/ks.webp"), url("bg/ldc.webp"), url("bg/smoke.webp");
-  background-size: 1150px auto, 1600px auto, 1050px auto, 1150px auto;
-  background-position: right -420px top -260px, right -560px top 47%, left -420px top 70%, right -380px bottom -240px; }
-#benchmark::before {                                       /* inviscid Burgers top right, Gray-Scott bottom left, faint behind the ring */
-  background-image: url("bg/ib.webp");                      /* (author, 2026-10-22); the masks fade both to nothing before the edges */
-  background-size: 1300px auto;
-  background-position: right -200px top -40px; opacity: .3;
-  -webkit-mask-image: radial-gradient(45% 30% at 80% 30%, #000 30%, transparent);
-  mask-image: radial-gradient(45% 30% at 80% 30%, #000 30%, transparent); }
-#benchmark::after {                                        /* the paler Gray-Scott with its own, higher opacity */
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: url("bg/gs.webp") left 40px bottom -354px / 900px auto no-repeat; opacity: .5;
-  -webkit-mask-image: radial-gradient(42% 34% at 16% 66%, #000 40%, transparent);
-  mask-image: radial-gradient(42% 34% at 16% 66%, #000 40%, transparent); }
-#dashboard::before {                                       /* wave in a heterogeneous medium */
-  background-image: url("bg/wavems.webp");
-  background-size: 950px auto;
-  background-position: right -300px center; }
-#paper::before {                                           /* backward-facing step */
-  background-image: url("bg/bfs.webp");
-  background-size: 1900px auto;
-  background-position: center center; }
-@media (max-width: 960px) {
-  #knowledge-and-agency::before, #quick-start::before, #results::before, #benchmark::before, #dashboard::before, #paper::before { opacity: .35; }
-  #benchmark::before { opacity: .2; }
-  #benchmark::after { opacity: .33; }
-}
 .pfh-ka-ctl-left { min-width: max-content; }
 a.pfh-ka-btn { text-decoration: none; }
 /* the controls share one height */
@@ -1069,3 +1019,15 @@ a.pfh-ka-btn { text-decoration: none; }
 .pfh-hero h1 { letter-spacing: -.03em; }
 .pfh-head h2 { letter-spacing: -.025em; }
 .pfh-head .pfh-kicker, .pfh-result-copy .pfh-kicker { margin: 0 0 14px; color: var(--pfh-ember-2); }
+
+/* the hero holds the text alone (the marbled field removed 2026-12-22) */
+.pfh-hero { position: relative; }
+.pfh-hero-grid.pfh-hero-solo { grid-template-columns: minmax(0, 1fr); }
+.pfh-hero-solo .pfh-hero-copy { max-width: 760px; }
+
+/* polish 2026-12-22: in the four result blocks of the deep dive the text starts at the top of its figure and stays in
+   view while the figure scrolls past */
+@media (min-width: 961px) {
+  .pfh-result { align-items: start; }
+  .pfh-result-copy { position: sticky; top: 96px; padding-top: 8px; }
+}

@@ -164,3 +164,6 @@ body:has(.pf.case) .pf .lightbox { background: rgba(21, 18, 15, .85); }
 .pf .definition figure.table-wrap .md-typeset__scrollwrap { margin: 0; }
 .pf .definition figure.table-wrap .md-typeset__table { padding: 0; display: block; }
 .pf .definition figure.table-wrap figcaption { margin: 0; padding: 8px 12px 10px; border-top: 1px solid var(--line); max-width: none; font-style: normal; text-align: left; font-size: 13px; }
+.pf div.table-wrap .md-typeset__scrollwrap { margin: 0; }
+.pf div.table-wrap .md-typeset__table { padding: 0; display: block; }
+.pf div.table-wrap table { display: table; width: 100%; margin: 0; border: 0; border-radius: 0; font-size: 14px; }
