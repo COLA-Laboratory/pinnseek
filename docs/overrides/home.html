@@ -9,17 +9,17 @@
   {{ super() }}
   <link rel="stylesheet" href="{{ 'assets/css/pf.css' | url }}">
   <link rel="stylesheet" href="{{ 'assets/home/home.css' | url }}">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
   <script defer src="{{ 'assets/js/pf.js' | url }}"></script>
   <script defer src="{{ 'assets/home/home.js' | url }}"></script>
-  <script defer src="{{ 'assets/home/ka.js' | url }}"></script>
-<script defer src="{{ 'assets/home/kfreuse.js' | url }}"></script>
   <script defer src="{{ 'assets/home/fig1a.js' | url }}"></script>
   <script defer src="{{ 'assets/home/fig1b.js' | url }}"></script>
   <script defer src="{{ 'assets/home/deck.js' | url }}"></script>
   <script defer src="{{ 'assets/home/results.js' | url }}"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  {#- from other hosts: last, and without holding up the page, so a slow host does not delay the scripts above -#}
+
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 {% endblock %}
 
@@ -45,6 +45,11 @@
     </div>
   </div>
 </section>
+{#- the two windows of the hero run as soon as they are parsed: on a first visit the visitor scrolls before the rest has loaded -#}
+<script>
+{% include "partials/kfreuse.js" %}
+</script>
+<script src="{{ 'assets/home/ka.js' | url }}"></script>
 
 <!-- ============================================================ background: Fig. 1a -->
 <section class="pfh-section" id="background">

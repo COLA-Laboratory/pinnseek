@@ -25,7 +25,8 @@
     });
   }
 
-  ready(function () {
+  // runs at once where the markup of the loop is above the script (home.html), else when the page is parsed
+  (document.getElementById("ka-dl") ? function (fn) { fn(); } : ready)(function () {
     katexIn(document);
     var svg = document.getElementById("ka-loop"), dataEl = document.getElementById("how-data");
     if (!svg || !dataEl) return;

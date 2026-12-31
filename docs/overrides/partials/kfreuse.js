@@ -2,7 +2,7 @@
    t = 0 ... 0.75 in 76 frames played in step on every tile, neighbouring frames blended, looping while in view. */
 (function () {
   var root = document.getElementById("pfh-rx");
-  if (!root) return;
+  if (!root || !root.querySelector(".pfh-rx-tile canvas")) return;   // still fields: nothing to play
   var N = +root.getAttribute("data-frames"), COLS = +root.getAttribute("data-cols"), TS = JSON.parse(root.getAttribute("data-t"));
   var FRAME_MS = 90, HOLD_MS = 1400, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tiles = [].map.call(root.querySelectorAll(".pfh-rx-tile"), function (d) {
@@ -22,7 +22,7 @@
       t.g.globalAlpha = 1; t.g.drawImage(t.img, (i % COLS) * s, Math.floor(i / COLS) * s, s, s, 0, 0, w, w);
       if (f > 0.01) { t.g.globalAlpha = f; t.g.drawImage(t.img, (j % COLS) * s, Math.floor(j / COLS) * s, s, s, 0, 0, w, w); }
     });
-    if (tTxt) tTxt.textContent = TS[f > 0.5 ? j : i].toFixed(2);   // the readout was removed from the panel (author 2026-12-30)
+    if (tTxt) tTxt.textContent = TS[f > 0.5 ? j : i].toFixed(2);   // the readout was removed from the panel
     fill.style.width = (100 * x / (N - 1)).toFixed(2) + "%";
   }
   function tick(now) {
@@ -47,18 +47,21 @@
 /* Wide screens, scrolling down from the top: the replay stays pinned in view while the page scrolls on; its best solver
    flies out, forms the solver card, fans out to the five reuse fields, and the replay settles back above the panel. It plays
    once each time the page is opened, and once for certain: after it has been seen to its end the two stay stacked for good,
-   as on narrow screens and with reduced motion; a play that was jumped over is still due from the top (author 2026-12-31). */
+   as on narrow screens and with reduced motion; a play that was jumped over is still due from the top. */
 (function () {
   var pin = document.getElementById("pfh-pin"), stage = document.getElementById("pfh-pin-stage");
   if (!pin || !stage) return;
-  // every refresh starts from the top, so the play runs again as the page is scrolled down (author 2026-12-30);
+  // every refresh starts from the top, so the play runs again as the page is scrolled down;
   // following a link to a section (#...) still lands on that section
   var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   var reload = nav ? nav.type === "reload" : (performance.navigation && performance.navigation.type === 1);
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (reload || !location.hash) {
     if (reload && location.hash) history.replaceState(null, "", location.pathname + location.search);
-    scrollTo(0, 0); addEventListener("load", function () { scrollTo(0, 0); });
+    scrollTo(0, 0);
+    var moved = false;                                       // a visitor who scrolls while the page still loads is not pulled back
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (e) { addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
+    addEventListener("load", function () { if (!moved) scrollTo(0, 0); });
   }
   var loop = stage.querySelector(".pfh-hero-loop"), rx = stage.querySelector(".pfh-pin-rx");
   var mq = matchMedia("(min-width: 901px) and (min-height: 610px) and (prefers-reduced-motion: no-preference)");
@@ -131,7 +134,7 @@
     if (!on) return;
     var raw = progress(), p = clamp(raw);                    // 0 when the stage reaches its pinned place, 1 when it leaves
     if (raw <= 0) seenTop = true;
-    if (!seenTop || Math.abs(p - lastP) > 0.5) { finish(); return; }      // entered below the start, or a jump
+    if (!seenTop || (raw > 1 && p - lastP > 0.5)) { finish(); return; }   // entered below the start, or a jump past the end
     lastP = target = p;
     if (p < 0.03) began = 0; else if (!began) began = performance.now();
     if (!raf && (ps !== target || raw >= 1)) { tl = 0; raf = requestAnimationFrame(step); }
