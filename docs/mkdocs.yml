@@ -26,6 +26,9 @@ theme:
     - search.suggest
     - search.highlight
     - toc.follow
+# version marks on the links to the styles and scripts
+hooks:
+  - hooks.py
 extra_css:
   - assets/css/theme.css
 # a service worker of this site's scope, which keeps the one of colalab.ai from failing its videos (content/sw.js)

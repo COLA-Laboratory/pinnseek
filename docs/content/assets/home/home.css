@@ -1719,5 +1719,5 @@ a.pfh-ka-btn { text-decoration: none; }
 @media (max-width: 640px) { .ap-tabs, .ap-cities, .ap-secs { grid-template-columns: minmax(0, 1fr); } .ap-tabs { gap: 8px; } .ap-tabs button { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 11px 14px; }
   .ap-view .pfh-maps-col .pfh-map-tag { left: auto; right: 8px; }
   .ap-tabs strong { grid-row: 1 / 3; grid-column: 1; margin: 0; font-size: 19px; } }
-/* cylinder wake: the two fields and their controls, smaller and centred (full width on a phone) */
-@media (min-width: 761px) { .ap-view .ap-cyl { width: 68%; margin-left: auto; margin-right: auto; } }
+/* smoke and cylinder wake: the two fields and their controls, smaller and centred (full width on a phone) */
+@media (min-width: 761px) { .ap-view .ap-fit { width: max(68%, min(100%, 600px)); margin-left: auto; margin-right: auto; } }
