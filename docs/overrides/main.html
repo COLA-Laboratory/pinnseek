@@ -23,7 +23,7 @@
 {% block site_meta %}
   {{ super() }}
   {% if page and page.is_homepage %}
-    {% set share_title = "PINNSeek: autonomous discovery of PINN solvers" %}
+    {% set share_title = "PINNSeek: a coding agent designs PINN solvers for reuse across conditions" %}
     {% set share_url = config.site_url %}
   {% else %}
     {% set share_title = (page.title ~ " - " ~ config.site_name) if page and page.title else config.site_name %}
@@ -38,7 +38,7 @@
   <meta property="og:image" content="{{ config.site_url }}assets/img/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The PINNSeek home page: Discover accurate and efficient PINN solvers, autonomously">
+  <meta property="og:image:alt" content="The PINNSeek home page: A coding agent designs PINN solvers for reuse across conditions">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ share_title }}">
   <meta name="twitter:description" content="{{ share_text }}">

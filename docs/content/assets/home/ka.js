@@ -40,7 +40,7 @@
     var VBX = 24, VBY = 50, VBW = 1350;                      // top row: 𝒦ₗ, task and agent, E/score/incumbent, field;
     svg.setAttribute("viewBox", VBX + " " + VBY + " " + VBW + " " + (BOT + 8 - VBY));   // bottom row: summaries, 𝒦ₑ, convergence
     var defs = el("defs", {}, svg);                         // a dot where an edge arrives: at the agent, or from it
-    [["ka-arr-in", "rgba(255, 244, 230, .7)"], ["ka-arr-out", "rgba(255, 244, 230, .7)"]].forEach(function (m) {
+    [["ka-arr-in", "rgba(44, 38, 96, 0.7)"], ["ka-arr-out", "rgba(44, 38, 96, 0.7)"]].forEach(function (m) {
       var mk = el("marker", {id: m[0], viewBox: "0 0 10 10", refX: 5, refY: 5, markerWidth: 4.5, markerHeight: 4.5}, defs);
       el("circle", {cx: 5, cy: 5, r: 5, fill: m[1]}, mk);
     });
@@ -52,18 +52,18 @@
       el("circle", {cx: x + w - 14, cy: y + 14, r: 3, class: "ka-more"}, g);
       return g;
     }
-    var task = box(419, 72, 262, 62, "Task package 𝒯", "description · standard PINN · public files", "task");
-    var kl = box(36, 72, 262, KE0 - 106, "Literature base 𝒦ₗ", D.n_notes + " human-verified notes", "kl");
+    var task = box(419, 72, 262, 62, "Task package", "problem and standard PINN", "task");
+    var kl = box(36, 72, 262, KE0 - 106, "Literature base", "notes from " + D.n_notes + " papers", "kl");
     var dots = [];
     for (var i = 0; i < D.n_notes; i++) dots.push(el("rect", {x: 52 + (i % 10) * 23.56, y: 132 + Math.floor(i / 10) * 22.4, width: 18, height: 18, rx: 3, class: "ka-note"}, kl));
-    box(802, 72, 262, 62, "Evaluation tool 𝐸", "trains a candidate for τ on one GPU", "eval");
-    var sc = box(802, 223, 262, 62, "Score service", "the only reader of the reference", "score");
-    el("path", {d: "M1030 245 h12 v-5 a6 6 0 0 0 -12 0 z M1027 245 h18 v14 h-18 z", class: "ka-lock"}, sc);
+    box(802, 72, 262, 62, "Evaluation tool", "trains a candidate on one GPU", "eval");
+    var sc = box(802, 223, 262, 62, "Error evaluation", "the agent may not read the reference", "score");
+    el("path", {d: "M1030 245 h12 v-5 a6 6 0 0 0 -12 0 z M1027 245 h18 v14 h-18 z", class: "ka-lock", transform: "translate(194 45) scale(.8)"}, sc);
     var inc = box(802, KE0 - 96, 262, 62, "Incumbent", "lowest error of the full evaluations", "inc");
-    var incV = txt(1040, KE0 - 66, "", "ka-incv", inc, "end");
+    var incV = txt(1040, KE0 - 69, "", "ka-incv", inc, "end");
 
-    var SY = KE0 + 92, AY = BOT - 94;           // rows of the experience base: labels above, content below
-    var ke = box(334, KE0, 496, BOT - KE0, "Experience base 𝒦ₑ", "summaries and artifacts of every round", "ke");
+    var SY = KE0 + 70, AY = BOT - 104;           // rows of the experience base: labels above, content below
+    var ke = box(334, KE0, 496, BOT - KE0, "Experience base", "", "ke");
     txt(350, SY - 10, "Summaries", "ka-row", ke);
     var tiles = [];
     for (var k = 0; k <= R; k++) {
@@ -112,22 +112,21 @@
     el("circle", {cx: AX, cy: AYc, r: 74, class: "ka-core"}, ag);
     var bot = el("g", {class: "ka-bot", transform: "translate(" + (AX - 23) + " " + (AYc - 62) + ") scale(0.7667)"}, ag);
     bot.innerHTML =                                         // the robot of the replay video
-      '<g fill="#756C5E"><path d="m10 34h6v7h-6z"/><path d="m44 34h6v7h-6z"/><path d="m26 26h8v6h-8z"/>' +
+      '<g fill="#6F6A8E"><path d="m10 34h6v7h-6z"/><path d="m44 34h6v7h-6z"/><path d="m26 26h8v6h-8z"/>' +
       '<path d="m13 8h2v12h-2c-2.208 0-4-1.792-4-4v-4c0-2.208 1.792-4 4-4z"/>' +
       '<path d="m49 8h2v12h-2c-2.208 0-4-1.792-4-4v-4c0-2.208 1.792-4 4-4z" transform="matrix(-1 0 0 -1 96 28)"/></g>' +
-      '<rect fill="#B4A994" height="26" rx="7" width="34" x="13" y="1"/>' +
-      '<rect fill="#2A2620" height="26" rx="5" transform="matrix(0 1 -1 0 44 -16)" width="16" x="22" y="1"/>' +
+      '<rect fill="#B9B3D6" height="26" rx="7" width="34" x="13" y="1"/>' +
+      '<rect fill="#23223A" height="26" rx="5" transform="matrix(0 1 -1 0 44 -16)" width="16" x="22" y="1"/>' +
       '<circle class="ka-eye" cx="24" cy="13" r="3"/><circle class="ka-eye" cx="36" cy="13" r="3"/>' +
-      '<path d="m18 31h24c1.656 0 3 1.344 3 3v10c0 8.279-6.721 15-15 15-8.279 0-15-6.721-15-15v-10c0-1.656 1.344-3 3-3z" fill="#B4A994"/>' +
-      '<path d="m11 52v2.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5v-8.5z" fill="#756C5E"/>' +
-      '<path d="m11 33v19s-5 0-5-6v-10c0-1.1.45-2.1 1.17-2.83.73-.72 1.73-1.17 2.83-1.17.55 0 1 .45 1 1z" fill="#B4A994"/>' +
-      '<path d="m54 46v8.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5v-2.5z" fill="#756C5E"/>' +
-      '<path d="m54 36v10c0 6-5 6-5 6v-19c0-.55.45-1 1-1 1.1 0 2.1.45 2.83 1.17.72.73 1.17 1.73 1.17 2.83z" fill="#B4A994"/>' +
+      '<path d="m18 31h24c1.656 0 3 1.344 3 3v10c0 8.279-6.721 15-15 15-8.279 0-15-6.721-15-15v-10c0-1.656 1.344-3 3-3z" fill="#B9B3D6"/>' +
+      '<path d="m11 52v2.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5v-8.5z" fill="#6F6A8E"/>' +
+      '<path d="m11 33v19s-5 0-5-6v-10c0-1.1.45-2.1 1.17-2.83.73-.72 1.73-1.17 2.83-1.17.55 0 1 .45 1 1z" fill="#B9B3D6"/>' +
+      '<path d="m54 46v8.5c0 1.38-1.12 2.5-2.5 2.5s-2.5-1.12-2.5-2.5v-2.5z" fill="#6F6A8E"/>' +
+      '<path d="m54 36v10c0 6-5 6-5 6v-19c0-.55.45-1 1-1 1.1 0 2.1.45 2.83 1.17.72.73 1.17 1.73 1.17 2.83z" fill="#B9B3D6"/>' +
       '<rect class="ka-eye" height="10" rx="1" width="6" x="27" y="36"/>' +
       '<path class="ka-eye" d="m31 19h-2c-.553 0-1-.447-1-1s.447-1 1-1h2c.553 0 1 .447 1 1s-.447 1-1 1z"/>';
-    txt(AX, AYc + 8, "Coding agent", "ka-at", ag, "middle");
-    txt(AX, AYc + 28, "𝒜χ · policy π", "ka-as", ag, "middle");
-    var roundTxt = txt(AX, AYc + 48, "round 0", "ka-ar", ag, "middle");
+    txt(AX, AYc + 13, "Coding agent", "ka-at", ag, "middle");
+    var roundTxt = txt(AX, AYc + 38, "round 0", "ka-ar", ag, "middle");
 
     /* ---------------- edges; each label sits on its edge in a pill */
     var pills = [];
@@ -157,7 +156,7 @@
       task: edge("M550 134 L 550 192", "reads", 0.45),
       kl: edge("M298 266 L 476 266", "reads notes"),
       ke: edge("M450 470 C 450 420, 472 362, 497.7 318.3", "reads summaries\nand artifacts", 0.5),
-      write: edge("M602.3 318.3 C 628 362, 650 420, 650 470", "writes mᵣ\nand artifacts", 0.5),   // mirror of ke about x = 550
+      write: edge("M602.3 318.3 C 628 362, 650 420, 650 470", "writes a summary\nand artifacts", 0.5),   // mirror of ke about x = 550
       cand: candP,
       pred: edge("M933 134 L 933 223", ""),
       err: edge("M933 285 L 933 " + (KE0 - 96), ""),
@@ -166,9 +165,10 @@
       fld: edge("M1064 " + (KE0 - 65) + " L 1100 " + (KE0 - 65), ""),          // incumbent -> its field
       sum: edge("M334 " + (KE0 + 130) + " L 298 " + (KE0 + 130), "")           // experience base -> summaries
     };
+    Object.keys(E).forEach(function (k) { E[k].setAttribute("data-k", k); });   // lets a page point at single edges
     [E.task, E.kl, E.ke, E.back].forEach(function (q) { q.classList.add("ka-in"); q.setAttribute("marker-end", "url(#ka-arr-in)"); });
     [E.cand, E.write].forEach(function (q) { q.classList.add("ka-out"); q.setAttribute("marker-end", "url(#ka-arr-out)"); });
-    txt(947, 334, "ε", "ka-el ka-eps", svg);
+    txt(947, 334, "error", "ka-el ka-eps", svg);
     (function () {        // the candidates and records labels: staggered, symmetric about the middle of the pair of curves
       var pc = pills.filter(function (q) { return q.path === E.cand; })[0], pb = pills.filter(function (q) { return q.path === E.back; })[0];
       var Lc = E.cand.getTotalLength(), Lb = E.back.getTotalLength(), mc = E.cand.getPointAtLength(Lc / 2), mb = E.back.getPointAtLength(Lb / 2),
@@ -182,6 +182,7 @@
     pills.forEach(function (pl) {
       var L = pl.path.getTotalLength(), pt = pl.path.getPointAtLength(L * pl.t), lines = pl.label.split("\n");
       pl.g = el("g", {class: "ka-pill" + (pl.path.classList.contains("ka-out") ? " out" : "")}, labs);
+      if (pl.path.getAttribute("data-k")) pl.g.setAttribute("data-k", pl.path.getAttribute("data-k"));
       pl.rect = el("rect", {rx: 4}, pl.g);
       pl.text = el("text", {class: "ka-el", "text-anchor": "middle"}, pl.g);
       lines.forEach(function (ln, j) {
@@ -224,7 +225,16 @@
 
     function summaryLi(k) {
       var li = document.createElement("li");
-      li.innerHTML = "<div class='ka-m'><b>m" + sub(k) + "</b><span>" + esc(D.rounds[k].head) + "</span></div>";
+      // the key words of the round and what it did to the lowest error
+      var rk = D.rounds[k], out, cls = "";
+      if (k === 0) out = "baseline " + rk.best.toPrecision(3);
+      else {
+        var g = D.rounds[k - 1].best / rk.best;
+        if (g >= 1.05) { out = "\u2193 " + (g >= 10 ? Math.round(g) : g.toFixed(1)) + "\u00d7"; cls = " up"; }
+        else if (g > 1.0001) out = "small gain";
+        else out = "no gain";
+      }
+      li.innerHTML = "<div class='ka-key'><b>m" + sub(k) + "</b> " + esc(rk.key || rk.head) + " <i class='ka-out" + cls + "'>" + out + "</i></div>";
       return li;
     }
     function rebuildLog(n) {                                  // seeking: the window shows the last 3 at once
@@ -288,6 +298,61 @@
       fimg.src = F.img[key];
       var w = fimg.parentNode; w.classList.remove("flash"); void w.offsetWidth; w.classList.add("flash");
     }
+    /* ---------------- emphasis effects, only while the run plays forward: a new incumbent, a summary written, the end */
+    var fxG = el("g", {class: "ka-fx", "aria-hidden": "true"}, svg);
+    var lastBest = null, lastR = -1, lastOn = -1, won = false;
+    function oneShot(node, cls) { node.classList.remove(cls); node.getBoundingClientRect(); node.classList.add(cls); }
+    function fxLater(node, ms) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, ms); }
+    function sparks(x, y, n, rad, cls) {
+      for (var i = 0; i < n; i++) {
+        var a = 2 * Math.PI * (i + Math.random() * 0.5) / n, d = rad * (0.7 + Math.random() * 0.6);
+        var s = el("circle", {cx: x, cy: y, r: 1.6 + Math.random() * 1.6, class: "ka-spark" + (cls ? " " + cls : "")}, fxG);
+        s.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px"); s.style.setProperty("--dy", (Math.sin(a) * d).toFixed(1) + "px");
+        fxLater(s, 900);
+      }
+    }
+    function ripple(x, y, r0) {
+      [0, 160].forEach(function (dl) {
+        var c = el("circle", {cx: x, cy: y, r: r0, class: "ka-ripple"}, fxG); c.style.animationDelay = dl + "ms"; fxLater(c, 1100 + dl);
+      });
+    }
+    function newRecord(prev, best) {
+      oneShot(incV, "pop");
+      if (prev / best < 1.05) return;                        // a small step: the value pops, nothing more
+      oneShot(inc, "hit");
+      var tx = txt(1040, KE0 - 104, "\u2193 " + (prev / best >= 10 ? Math.round(prev / best) : (prev / best).toFixed(1)) + "\u00d7", "ka-gain", fxG, "end");
+      fxLater(tx, 1500);
+      var p = null;                                          // the point of the curve that set it (round bests are rounded)
+      bestPath.forEach(function (q) { if (!p || Math.abs(Math.log(q[1] / best)) < Math.abs(Math.log(p[1] / best))) p = q; });
+      if (p) { ripple(CX(p[0]), CY(p[1]), 4); sparks(CX(p[0]), CY(p[1]), 10, 26); }
+      var w = fimg.parentNode; oneShot(w, "shine");
+    }
+    function summaryStamp(k) {
+      if (!tiles[k]) return;
+      oneShot(tiles[k], "stamp");
+      sparks(368.7 + k * 42.4, SY + 21, 8, 30, "k");
+    }
+    var finale = el("g", {class: "ka-finale"}, fxG);
+    (function () {
+      var a = D.rounds[0].best, b = D.rounds[R].best, s = "Standard PINN " + a.toPrecision(3) + " \u2192 " + b.toPrecision(3);
+      var tw = s.length * 7.1 + 28, x1 = PX1, y = CV0 + 30;
+      el("rect", {x: x1 - tw, y: y - 15, width: tw, height: 28, rx: 14}, finale);
+      txt(x1 - tw / 2, y + 4, s, "ka-finale-t", finale, "middle");
+    })();
+    function setWon(on) {
+      if (on === won) return; won = on;
+      stage.classList.toggle("ka-won", on);
+      if (on) { var b = bestPath[bestPath.length - 1]; sparks(CX(R), CY(b[1]), 14, 40); ripple(CX(R), CY(b[1]), 5); }
+    }
+    function effects(r, f, done, best) {
+      var live = playing && !scrub && !held && !reduce;
+      if (live && best != null && lastBest != null && best < lastBest * 0.999) newRecord(lastBest, best);
+      if (live && r !== lastR && lastR >= 0) oneShot(roundTxt, "pop");
+      var on = f > 0.86 || done ? r : r - 1;
+      if (live && on > lastOn && lastOn >= -1 && on >= 0 && !done) summaryStamp(on);
+      setWon(done && (live || won));
+      lastBest = best; lastR = r; lastOn = on;
+    }
     function draw(T) {
       var r = Math.min(R, Math.floor(T / ROUND_MS)), f = (T - r * ROUND_MS) / ROUND_MS, done = T >= (R + 1) * ROUND_MS;
       if (done) { r = R; f = 1; }
@@ -337,6 +402,7 @@
         cline.setAttribute("d", "M" + cut.concat([end]).map(function (p) { return CX(p[0]).toFixed(1) + "," + CY(p[1]).toFixed(1); }).join("L"));
         chead.setAttribute("cx", CX(end[0])); chead.setAttribute("cy", CY(end[1])); chead.style.opacity = 1;
       } else { cline.setAttribute("d", ""); chead.style.opacity = 0; }
+      effects(r, f, done, best);
       var nDone = r + (f > 0.86 || done ? 1 : 0);             // summaries written so far; the window shows the last 3
       if (nDone !== shownN) {
         var grow = nDone === shownN + 1 && playing && !scrub;
@@ -357,8 +423,8 @@
         return "<div class='kp-yr' title='" + years[y] + " notes from " + y + "'><b>" + years[y] + "</b><i style='height:" + (100 * years[y] / mx) + "%'></i><span>" + y + "</span></div>";
       }).join("");
       return "<p class='kp-kicker'>Literature base</p><h3 id='ka-panel-title'>130 notes on PINN methods</h3>" +
-        "<p>Each note distills one paper for the agent: a summary of the mechanism and the claim, the failure of PINN training that the method addresses, the method with an implementation in JAX that a round can adapt, and the reported results. Every note is checked for its format and for a correct account of the technique.</p>" +
-        "<div class='kp-funnel'><div><b>3,490</b><span>papers found</span></div><div><b>143</b><span>after screening</span></div><div><b>130</b><span>after full-text review</span></div></div>" +
+        "<p>Each note distills one paper for the agent: a summary of the mechanism and the claim, the failure of PINN training that the method addresses, the method with illustrative JAX code, and the results of the original paper. Humans check the format of every note and review in detail the notes on a few techniques.</p>" +
+        "<div class='kp-funnel'><div><b>3,493</b><span>papers found</span></div><div><b>143</b><span>after screening</span></div><div><b>130</b><span>after full-text review</span></div></div>" +
         "<div class='kp-hist'>" + hist + "</div><p class='kp-cap'>Notes by year of publication</p>" +
         "<div class='kp-tools'><input type='search' id='kp-q' placeholder='Search the 130 notes' aria-label='Search the notes'>" +
         "<label><input type='checkbox' id='kp-cited'> cited in this run (" + Object.keys(citedAll).length + ")</label></div>" +
@@ -445,7 +511,7 @@
 
     /* ---------------- playback: play, pause, restart, and a seek bar over the eleven rounds */
     // the timeline runs over the agent's rounds 1-10; round 0 (the standard PINN) is its starting state
-    var TSTART = ROUND_MS, TEND = (R + 1) * ROUND_MS, T = TSTART, playing = !reduce, holdT = 0, scrub = false, last = null, speed = 1;
+    var TSTART = ROUND_MS, TEND = (R + 1) * ROUND_MS, T = TSTART, playing = !reduce, holdT = 0, scrub = false, last = null, speed = 2;   // 2x by default, looping
     var seek = document.getElementById("ka-seek"), playBtn = document.getElementById("ka-play"),
         tLab = document.getElementById("ka-time"), ticks = document.getElementById("ka-ticks");
     seek.min = TSTART; seek.max = TEND;
@@ -460,7 +526,7 @@
     function render(t) {
       draw(t);
       seek.value = t; seek.style.setProperty("--p", (100 * (t - TSTART) / (TEND - TSTART)).toFixed(2) + "%");
-      tLab.textContent = "round " + Math.min(R, Math.floor(t / ROUND_MS)) + "/" + R;
+      if (tLab) tLab.textContent = "round " + Math.min(R, Math.floor(t / ROUND_MS)) + "/" + R;
     }
     function setPlaying(on) {
       playing = on;
@@ -483,6 +549,16 @@
         [].forEach.call(all, function (o) { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
       });
     });
+    // a page may hold the run at its final state (a walk-through) and release it to play from round 1
+    var held = false;
+    window.kaLoop = {
+      hold: function (on) {
+        if (on === held) return;
+        held = on; holdT = 0; T = on ? TEND : TSTART;
+        if (!on) setPlaying(true);
+        render(T);
+      }
+    };
     seek.addEventListener("input", function () { scrub = true; T = +seek.value; holdT = 0; render(T); });
     ["change", "pointerup", "touchend", "blur"].forEach(function (ev) { seek.addEventListener(ev, function () { scrub = false; }); });
     setPlaying(playing);
@@ -502,7 +578,7 @@
       requestAnimationFrame(frame);
       var dt = last === null ? 0 : Math.min(now - last, 100);
       last = now;
-      if (vis.stage && playing && !scrub) {                  // the run advances only while it is in view
+      if (vis.stage && playing && !scrub && !held) {                  // the run advances only while it is in view
         if (T < TEND) T = Math.min(TEND, T + dt * speed);
         else if ((holdT += dt) > HOLD_MS) { T = TSTART; holdT = 0; }
         render(T);

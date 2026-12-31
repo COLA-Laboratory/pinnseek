@@ -4,5 +4,5 @@ template: home.html
 hide:
   - navigation
   - toc
-description: Knowledge-centric agent system for autonomous discovery of physics-informed neural network solvers
+description: A coding agent designs physics-informed neural solvers for reuse across conditions
 ---

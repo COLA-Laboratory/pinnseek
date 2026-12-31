@@ -5,11 +5,11 @@
   --pf-accent: #bf5a34;
   --pf-brown: #8a4526;
   --pf-paper: #fbfaf6;
-  --md-primary-fg-color: #e2d4bf;             /* header and tabs: warm sand, a shade below the page */
-  --md-primary-fg-color--light: #ece2d3;
-  --md-primary-fg-color--dark: #d3c2a8;
-  --md-primary-bg-color: #221f1b;
-  --md-primary-bg-color--light: rgba(34, 31, 27, .68);
+  --md-primary-fg-color: #ffffff;             /* header and tabs: white with violet on every page (author, 2026-12-31) */
+  --md-primary-fg-color--light: #f5f3fa;
+  --md-primary-fg-color--dark: #e4e1ee;
+  --md-primary-bg-color: #2f2a4d;
+  --md-primary-bg-color--light: rgba(47, 42, 77, .7);
   --md-accent-fg-color: var(--pf-accent);
   --md-typeset-a-color: var(--pf-brown);
 }
@@ -36,7 +36,7 @@
    line of the header with the tabs and the search box: ink measured at 29.0 px of 58 (author, 2026-11-05: "第一行元素
    居中对齐"); the nabla carries its weight high, so it reads centred as well */
 .md-header__button.md-logo img { height: 1.7rem; position: relative; top: .045rem; }
-.md-header__topic:first-child { visibility: hidden; }
+.md-header__topic { visibility: hidden; }
 @media screen and (max-width: 76.234375em) {
   .md-header__button.md-logo { display: block; margin-left: 0; padding-left: .2rem; }
   .md-header__button[for="__drawer"] { order: -1; }
@@ -47,18 +47,20 @@
 .md-typeset h1, .md-typeset h2 { color: var(--pf-ink); font-weight: 700; }
 .md-typeset a:hover { color: var(--pf-accent); }
 .md-typeset code { border-radius: 4px; }
-.md-header { box-shadow: 0 1px 0 rgba(60, 40, 20, .12); }
+.md-header { box-shadow: 0 1px 0 rgba(44, 38, 96, .12); }
+.md-tabs__link { transition: color .2s, opacity .2s; }
+.md-tabs__link:hover, .md-tabs__link:focus-visible, .md-tabs__item--active .md-tabs__link { color: #7a45a5; opacity: 1; }
 .md-tabs { border-bottom: 1px solid rgba(60, 40, 20, .1); }
-.md-search__input { background-color: rgba(255, 255, 255, .55); }
-.md-search__input:hover { background-color: rgba(255, 255, 255, .75); }
-.md-search__input::placeholder { color: rgba(34, 31, 27, .55); }
+.md-search__input { background-color: #f3f1f8; }
+.md-search__input:hover { background-color: #ece8f4; }
+.md-search__input::placeholder { color: rgba(47, 42, 77, .55); }
 /* the footer (overrides/partials/footer.html): a light strip, the PINNSeek mark and the lab's logo on the left, the
    number of visits on the right */
-.md-footer.pf-footer { background-color: #faf7f1; color: var(--pf-ink); border-top: 1px solid #e6dfd3; }
+.md-footer.pf-footer { background-color: #f9f8fc; color: var(--pf-ink); border-top: 1px solid #e4e1ee; }
 .pf-footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .9rem .8rem; }
 .pf-footer__left { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
 .pf-footer__brand { display: inline-flex; align-items: center; color: var(--pf-ink); transition: opacity .15s; }
-.pf-footer__visits { display: inline-flex; align-items: center; gap: .3rem; font-size: .68rem; color: #6b6358;
+.pf-footer__visits { display: inline-flex; align-items: center; gap: .3rem; font-size: .68rem; color: #6f7386;
   font-variant-numeric: tabular-nums; }
 .pf-footer__visits[hidden] { display: none; }
 .pf-footer__visits svg { width: .9rem; height: .9rem; fill: currentColor; display: block; }
@@ -97,3 +99,24 @@
   [data-md-toggle="search"]:checked ~ .md-header .md-tabs { visibility: hidden; opacity: 0; }
   .md-tabs { transition: opacity .15s ease, visibility 0s; }
 }
+/* "Apply for a trial" in the header row of every page (overrides/partials/header.html, author 2026-12-30): a pill
+   in a light frame, right of the tabs, before the search */
+.md-header__trial { flex: none; margin: 0 .5rem 0 .3rem; padding: .18rem; background: #fff;
+  border: 1px solid rgba(139, 86, 181, .34); border-radius: 999px; position: relative; z-index: 1; }
+.md-header__trial a { display: block; padding: .32rem .8rem; border-radius: 999px; background: #8b56b5; color: #fff;
+  font-size: .68rem; font-weight: 700; line-height: 1.2; white-space: nowrap; transition: background .2s, transform .2s; }
+.md-header__trial a:hover, .md-header__trial a:focus-visible { background: #7a45a5; color: #fff; transform: translateY(-1px); }
+@media screen and (min-width: 76.25em) {
+  [data-md-toggle="search"]:checked ~ .md-header .md-header__trial { visibility: hidden; }
+}
+@media screen and (max-width: 30em) {
+  .md-header__trial { margin: 0 .2rem; }
+  .md-header__trial-more { display: none; }
+  .md-header__trial a { padding: .28rem .6rem; font-size: .62rem; }
+}
+
+/* corners (author, 2026-12-31): figure panels, tables and pictures are square on the problem and data pages; the boxes, the
+   code, the tooltips and the controls are round, as on the home page. Doubled class: pf.css loads after this file */
+.pf.pf :is(figure.panel, .table-wrap, .disc-side img, .lightbox img, .setup, .replay video) { border-radius: 0; }
+.md-typeset pre > code { border-radius: 8px; }
+@media screen and (max-width: 23.5em) { .md-header__button.md-logo img { height: 1.5rem; } }

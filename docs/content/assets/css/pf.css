@@ -58,105 +58,175 @@
 @media (min-width: 761px) {.pf video.anim-tall { width: 567px; } }
 .pf figure.panel figcaption { max-width: none; margin: 12px 0 0; text-align: left; font-style: normal; }
 
-/* case pages, the benchmark overview and the data page (.pf.case) in the palette of the landing page (home.css;
-   author, 2026-10-23): paper and sand surfaces, the ember accent, warm lines and the headings of the landing page,
-   without its field backgrounds. The colours also reach the file viewer and the lightbox, which sit in a second .pf
-   after the page */
+/* the problem pages and the data page (.pf.case) in the style of the home page (home.css; author, 2026-12-31): white framed panels on a
+   violet tint, the violet accent, the headings and boxes of the home page. The colours also reach the file viewer and
+   the lightbox, which sit in a second .pf after the page */
 body:has(.pf.case) .pf {
-  --ink: #1d1a16; --ink-2: #4a443c; --ink-3: #7b7368;
-  --line: #e6dfd3; --line-2: #d8cfc1;
-  --bg: #faf7f1; --bg-2: #f3eee5; --bg-3: #ece5d9;
-  --accent: #e8743b; --accent-2: #c85a26; --accent-soft: #f8e1cf;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(60, 40, 20, .05), 0 10px 30px rgba(60, 40, 20, .06);
+  --ink: #1d1f2c; --ink-2: #454859; --ink-3: #6f7386;
+  --line: #e4e1ee; --line-2: #dcd6e9;
+  --bg: #f5f3fa; --bg-2: #f5f3fa; --bg-3: #ece8f4;
+  --accent: #8b56b5; --accent-2: #7a45a5; --accent-soft: #efe7f6;
+  --radius: 12px; --shadow: none;
+  font-size: 13.5px;
 }
-.pf.case .hero { border-bottom: 0;
-  background: radial-gradient(1200px 600px at 85% -10%, rgba(232, 116, 59, .12), transparent 60%),
-              radial-gradient(900px 500px at -10% 110%, rgba(232, 116, 59, .07), transparent 60%), var(--bg); }
-.pf.case h1, .pf.case h2, .pf.case h3 { font-family: var(--sans); letter-spacing: -.02em; }
-.pf.case h1 { font-weight: 800; }
-.pf.case h2 { font-weight: 700; }
-/* sections alternate paper and sand, as on the landing page, instead of rules between them */
-.pf.case section + section { border-top: 0; }
-.pf.case section:nth-of-type(even) { background: var(--bg-2); }
-.pf.case .fact { border-radius: 12px; box-shadow: var(--shadow); }
-.pf.case .fact .k { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--accent-2); }
-.pf.case figure.panel, .pf.case .file { box-shadow: var(--shadow); }
-.pf.case .file { border-radius: 12px; }
-.pf.case :not(pre) > code { background: rgba(60, 40, 20, .06); color: var(--ink); }
-/* the run buttons of the discovery chart as on the landing page */
+.pf.case { padding-bottom: 44px; }
+.pf.case .wrap { max-width: 970px; }
+.pf.case .hero { padding: 34px 0 22px !important; border-bottom: 0; background: linear-gradient(180deg, #fdfcff 0%, var(--bg) 100%); }
+.pf.case .hero .wrap { padding: 0 33px; }
+.pf.case .crumbs { font-size: 12.5px; }
+/* type sizes of the home page, measured there: text 13.5, titles 18.5, subtitles 15, legends 12.5, notes and axis titles 12, ticks 11.5 */
+.pf.case :is(p, .definition) { color: var(--ink-2); }
+.pf.case p { margin-bottom: 12px; }
+.pf.case .definition .katex { font-size: 1.12em; }
+.pf.case .definition > p { max-width: 740px; }
+.pf.case .hero .lede { max-width: 660px; margin: 12px 0 0; font-size: 14px; line-height: 1.6; }
+.pf.case .crumbs a { text-decoration: none; } .pf.case .crumbs a:hover { color: var(--accent-2); }
+.pf.case h1, .pf.case h2, .pf.case h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
+.pf.case h3 { margin: 26px 0 6px; font-size: 15px; }
+.pf.case h2 + h3 { margin-top: 0; }
+.pf.case h1 { letter-spacing: -.02em; line-height: 1.15; font-size: clamp(25px, 3vw, 32px); margin: 0; }
+.pf.case h2 { font-size: 18.5px; margin: 0 0 12px; }
+.pf.case section:not(.hero) { padding: 0 16px; }
+.pf.case section + section { border-top: 0; margin-top: 28px; }
+.pf.case .hero + section { margin-top: 0; }
+.pf.case section:not(.hero) > .wrap { padding: 30px 32px 28px; background: #fff; border: 1px solid var(--line-2);
+  box-shadow: 0 1px 2px rgba(44, 38, 96, .04), 0 10px 30px rgba(44, 38, 96, .05); }
+.pf.case .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.pf.case .fact { flex: 0 1 auto; min-width: 190px; padding: 10px 16px 11px 14px; border-radius: 12px; }
+.pf.case .fact .k { font-size: 12px; color: var(--ink-3); }
+.pf.case .fact .v { margin-top: 3px; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.pf.case .definition > :last-child { margin-bottom: 0; }
+/* the panel is the frame: figures and films carry none of their own */
+.pf.case figure.panel { padding: 0; border: 0; }
+.pf.case figure.panel + figure.panel { margin-top: 26px !important; padding-top: 26px; border-top: 1px solid var(--line); }
+.pf.case figure.panel figcaption { font-size: 12.5px; color: var(--ink-2); }
+.pf.case p.chart-note { font-size: 12px; color: var(--ink-3); }
+/* the text inside the figures and films at the 12 px of the home page's charts: the figures are 180 mm wide with 9 or
+   8 pt text (figures/sfig1), the films 9.6 to 15.6 in wide with 17 pt text (anim_render.py) */
+.pf.case figure.panel img.zoom { width: 680px; margin: 0 auto; }
+.pf.case figure.panel img.zoom.pt8 { width: 765px; }
+.pf.case figure.panel video { width: 755px; margin: 0 auto; }
+.pf.case figure.panel video.anim-1d { width: 500px; } .pf.case figure.panel video.anim-tall { width: 500px; }
+.pf.case figure.panel video.w1276 { width: 650px; } .pf.case figure.panel video.w1558 { width: 790px; }
+.pf.case .chart-note { margin: 10px 0 0; }
+.pf.case .small { font-size: 13.5px; } .pf.case .chart-tools .small { font-size: 12px; } .pf.case .file .small { font-size: 12.5px; }
+.pf.case p.small { margin-bottom: 14px; color: var(--ink-2); }
+.pf.case .chart.discovery { height: 440px; } .pf.case .chart.sota { height: 330px; }
+.pf.case .file { border-radius: 12px; } .pf.case .file .t { color: var(--ink); } .pf.case .file .d { font-size: 13px; } .pf.case .file a.dl { font-size: 13px; }
+.pf.case :not(pre) > code { background: #f1eef7; color: var(--ink); }
+/* the run buttons as the switches of the home page */
 .pf.case .seg { gap: 2px; padding: 3px; border: 0; border-radius: 10px; background: var(--bg-2); }
-.pf.case section:nth-of-type(even) .seg { background: var(--bg-3); }
 .pf.case .seg button { font-weight: 600; font-size: 12.5px; padding: 7px 11px; border-radius: 7px; background: transparent; color: var(--ink-2);
   transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
 .pf.case .seg button + button { border-left: 0; }
 .pf.case .seg button:hover { color: var(--ink); }
-.pf.case .seg button[aria-pressed="true"] { background: #fff; color: var(--accent-2); box-shadow: 0 1px 3px rgba(60, 40, 20, .16); }
+.pf.case .seg button[aria-pressed="true"] { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(30, 25, 55, .16); }
 .pf.case .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* the legend of the discovery chart in the colours of pf.js */
-.pf.case .legend-row i.dot { background: #cdc4b7; }
-.pf.case .legend-row i.line { height: 3px; border-radius: 2px; background: var(--accent); }
-.pf.case .legend-row i.dia { border-color: transparent; }
-.pf.case tbody tr:hover { background: #fdfaf5; }
-/* the table of evaluations in a warm card instead of Material's blue note, with its chevron and a table icon on an
-   ember badge in place of the pencil (author, 2026-10-23) */
-.pf.case details.eval-list { border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; box-shadow: var(--shadow); color: var(--ink); }
-.pf.case details.eval-list > summary { margin: 0 -14px; padding: 12px 40px 12px 58px; border-radius: 12px; background: none; font-size: 15.2px; }
+/* the legend of the discovery chart and the numbered techniques under it, in the colours of pf.js */
+.pf.case .legend-row { font-size: 12.5px; }
+.pf.case .legend-row i.dot { background: #c9c6d8; }
+.pf.case .legend-row i.line { height: 2.5px; border-radius: 2px; background: var(--accent); }
+.pf.case i.node { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 19px; height: 19px; box-sizing: border-box;
+  border-radius: 50%; font: 700 11px/1 var(--sans); color: #fff; background: #454859; }
+.pf.case i.node.as_in_note { background: #dcc8ec; border: 1px solid #a874cf; color: #5f3486; }
+.pf.case i.node.adapted { background: #8b56b5; }
+.pf.case i.node.no_note { background: #3a3d52; }
+.pf.case .legend-row i.node { width: 11px; height: 11px; }
+.pf.case #round-nodes ol.techs { margin: 14px 0 22px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.md-typeset .pf.case .techs li { display: grid; grid-template-columns: 19px 62px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; margin: 0; padding: 7px 0;
+  border-bottom: 1px solid var(--line); font-size: 13px; }
+.pf.case .techs .r, .pf.case .techs .c { color: var(--ink-3); font-size: 12px; }
+.pf.case .techs .l { font-weight: 700; color: var(--ink); }
+.pf.case .linklike { margin: 0; font-size: 12px; border-color: var(--line-2); }
+.md-typeset .pf.case table:not([class]) { font-size: 13px; } .md-typeset .pf.case table:not([class]) :is(th, td) { padding: 8px 10px; }
+.md-typeset .pf.case table:not([class]) th { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.pf.case .table-wrap { position: relative; max-width: 100%; overflow-x: auto; }   /* holds the hidden MathML of the formulas, which widened the page on phones */
+.pf.case figure.table-wrap { overflow-x: hidden; } .pf.case figure.table-wrap .md-typeset__scrollwrap { position: relative; }
+/* the data page: the same columns in every table */
+.pf.case pre.code { margin: 0 0 14px; background: #faf8fd; border-radius: 10px; color: var(--ink); font-size: 12px; }
+.pf.case .table-wrap:has(td.md5) table { table-layout: fixed; min-width: 800px; }
+.pf.case .table-wrap:has(td.md5) th:nth-child(1) { width: 27%; } .pf.case .table-wrap:has(td.md5) th:nth-child(3) { width: 7.5%; }
+.pf.case .table-wrap:has(td.md5) th:nth-child(4) { width: 9.5%; } .pf.case .table-wrap:has(td.md5) th:nth-child(5) { width: 29%; }
+.pf.case td.md5 { font-size: 11.5px; color: var(--ink-3); }
+.pf.case tbody tr:hover { background: #faf8fd; }
+.pf.case details.eval-list { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; box-shadow: none; color: var(--ink); }
+.pf.case details.eval-list > summary { margin: 0 -14px; padding: 12px 40px 12px 56px; border-radius: 12px; background: none; font-size: 13px; }
+.pf.case details.eval-list > summary:hover { background: #faf8fd; }
 .pf.case details.eval-list[open] > summary { border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; }
 .pf.case details.eval-list > summary::before {
-  left: 16px; top: 50%; width: 30px; height: 30px; transform: translateY(-50%); border-radius: 8px;
+  left: 16px; top: 50%; width: 28px; height: 28px; transform: translateY(-50%); border-radius: 8px;
   -webkit-mask-image: none; mask-image: none;
-  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c85a26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18M3 15h18M12 3v18'/%3E%3C/svg%3E") center / 17px no-repeat;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a45a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18M3 15h18M12 3v18'/%3E%3C/svg%3E") center / 16px no-repeat;
 }
-.pf.case details.eval-list > summary::after { right: 14px; }
-/* the cards of the benchmark overview as the gallery cards of the landing page: flat until hovered, then lifted
-   with an ember edge, the thumbnail to the edges (the warm line and no padding also win over Material's
-   .grid > .card, whose 16 px inset broke "Discovered" over two lines); the time limit as an outlined tag */
-.pf.case .card { padding: 0; border-color: var(--line); border-radius: 12px; box-shadow: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
-.pf.case .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(60, 40, 20, .10); border-color: var(--accent); }
-.pf.case .card .thumb { background: var(--bg-3); }
-.pf.case .card .name { font-family: var(--sans); font-size: 16px; letter-spacing: -.01em; }
-.pf.case .card .long { color: var(--ink-2); }
-.pf.case .pill { border-radius: 4px; font-size: 11px; }
-.pf.case .pill.time { background: none; border: 1px solid var(--line); color: var(--ink-3); font-weight: 500; padding: 1px 6px; }
-.pf.case .pill.anim { padding: 2px 7px; font-weight: 600; }
-/* the commands of the data page on warm paper instead of the lilac white */
-.pf.case pre.code { background: #fdfbf7; border-radius: 10px; color: var(--ink); }
-body:has(.pf.case) .pf dialog.viewer { box-shadow: 0 20px 60px rgba(40, 25, 10, .3); }
-body:has(.pf.case) .pf dialog.viewer::backdrop { background: rgba(21, 18, 15, .55); }
-body:has(.pf.case) .pf .viewer-body { background: #fdfbf7; }
-body:has(.pf.case) .pf .lightbox { background: rgba(21, 18, 15, .85); }
+.pf.case details.eval-list > summary::after { right: 14px; top: 50%; transform: translateY(-50%); }
+.pf.case details.eval-list[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+.pf.case .pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pf.case .pager a { display: inline-flex; align-items: center; gap: 12px; justify-self: start; text-decoration: none; color: var(--ink); }
+.pf.case .pager a.next { grid-column: 3; justify-self: end; text-align: right; } .pf.case .pager a.all { grid-column: 2; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.pf.case .pager b { display: block; white-space: nowrap; font-size: 13.5px; line-height: 1.3; } .pf.case .pager small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.3; color: var(--ink-3); }
+.pf.case .pager i { display: grid; place-items: center; flex: none; width: 36px; height: 36px; box-sizing: border-box; border: 1px solid var(--line-2); border-radius: 50%; background: #fff; color: var(--accent);
+  transition: background .2s, border-color .2s, color .2s; }
+.pf.case .pager svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.pf.case .pager .all svg { color: var(--accent); }
+.pf.case .pager a:is(:hover, :focus-visible) i { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pf.case .pager a:is(:hover, :focus-visible) :is(b, span) { color: var(--accent-2); }
+.pf.case .pager .prev:hover svg { transform: translateX(-2px); } .pf.case .pager .next:hover svg { transform: translateX(2px); }
+@media (max-width: 640px) { .pf.case .pager { gap: 8px; } .pf.case .pager a { gap: 9px; } .pf.case .pager :is(small, .all span) { display: none; } .pf.case .pager a.all { padding: 10px; } .pf.case .pager .all svg { width: 18px; height: 18px; } }
+body:has(.pf.case) .pf dialog.viewer { box-shadow: 0 20px 60px rgba(30, 22, 60, .3); }
+body:has(.pf.case) .pf dialog.viewer::backdrop { background: rgba(29, 31, 44, .5); }
+body:has(.pf.case) .pf .viewer-body { background: #fbfafd; }
+body:has(.pf.case) .pf .lightbox { background: rgba(29, 31, 44, .85); }
+@media (max-width: 640px) {
+  .pf.case .hero .wrap { padding: 0 22px; }
+  .pf.case section:not(.hero) { padding: 0 8px; }
+  .pf.case section:not(.hero) > .wrap { padding: 20px 14px 18px; }
+  .pf.case .fact { flex: 1 1 100%; }
+  .pf.case .chart.discovery { height: 360px; }
+  .md-typeset .pf.case .techs li { grid-template-columns: 19px minmax(0, 1fr) auto; }
+  .pf.case .techs .r { grid-column: 2; } .pf.case .techs i.node { grid-row: 1 / 3; }
+  .pf.case .techs .l { grid-column: 2; grid-row: 2; } .pf.case .techs .c { grid-column: 2; } .pf.case .techs .linklike { grid-column: 3; grid-row: 1 / 3; }
+}
 
 
-/* the discovery chart of the problem pages: the round under the cursor lifts its band, which slides from round to
-   round, and the predicted field and the error field after that round show at one fixed place over the top right of
-   the plot (pf.js discovery(), round_frames.py; author, 2026-11) */
-.pf .disc-stage { position: relative; }
+/* animations: the controls sit under the film */
+.pf.case figure.panel video { cursor: pointer; }
+.pf.case .film-bar { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 755px; max-width: 100%; margin: 8px auto 0; }
+.pf.case video.anim-1d + .film-bar, .pf.case video.anim-tall + .film-bar { width: 500px; } .pf.case video.w1276 + .film-bar { width: 650px; } .pf.case video.w1558 + .film-bar { width: 790px; }
+.pf.case .film-bar button { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line-2); border-radius: 50%; background: #fff; color: var(--accent); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.pf.case .film-bar button:is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pf.case .film-bar svg { width: 14px; height: 14px; fill: currentColor; } .pf.case .film-bar.on .play, .pf.case .film-bar:not(.on) .pause { display: none; }
+.pf.case .film-bar input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 18px; margin: 0; background: none; cursor: pointer; }
+.pf.case .film-bar input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), #e4e1ee var(--p, 0%)); }
+.pf.case .film-bar input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--accent); }
+.pf.case .film-bar input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), #e4e1ee var(--p, 0%)); }
+.pf.case .film-bar input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent); }
+/* the discovery chart and, beside it, the fields after the round under the cursor (pf.js discovery(), round_frames.py):
+   a column of its own, so that the curve stays in full view (author, 2026-12-31; until then a panel over the plot) */
+.pf .disc-stage { position: relative; display: flex; align-items: center; gap: 26px; }
+.pf .disc-plot { position: relative; flex: 1 1 0; min-width: 0; }
 .pf .disc-hl { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, rgba(232, 116, 59, .16), rgba(232, 116, 59, .08));
-  box-shadow: inset 1.5px 0 0 rgba(232, 116, 59, .55), inset -1.5px 0 0 rgba(232, 116, 59, .55);
+  background: linear-gradient(180deg, rgba(139, 86, 181, .15), rgba(139, 86, 181, .06));
   transition: transform .3s cubic-bezier(.2, .7, .2, 1), width .3s cubic-bezier(.2, .7, .2, 1), opacity .2s; }
 .pf .disc-hl.on { opacity: 1; }
-.pf .disc-pop { position: absolute; z-index: 3; max-width: 52%; pointer-events: none; opacity: 0; transform: translateY(4px);
-  box-sizing: border-box; padding: 10px 13px 10px; border: 1px solid var(--line); border-radius: 12px;
-  background: rgba(255, 253, 249, .97); box-shadow: 0 14px 34px rgba(60, 40, 20, .16); transition: opacity .2s, transform .2s; }
-.pf .disc-pop.on { opacity: 1; transform: none; }
-.pf .disc-pop .dp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 13px; }
-.pf .disc-pop .dp-head b { color: var(--accent-2); font-size: 14px; }
-.pf .disc-pop .dp-head span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.pf .disc-pop .dp-q { margin: -2px 0 6px; font-size: 12px; color: var(--ink-2); }
-.pf .disc-pop .dp-imgs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-.pf .disc-pop figure { display: block; width: auto; margin: 0; text-align: left; }
-.pf .disc-pop figcaption { max-width: none; margin: 0 0 3px; font-size: 11.5px; font-style: normal; text-align: left; color: var(--ink-3);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pf .disc-pop img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #f4efe7; }
-.pf .disc-pop .cb { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; margin-top: 4px;
-  font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.pf .disc-pop .cb i { height: 6px; border-radius: 3px; }
-.pf .disc-pop .dp-note { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.pf .disc-side { flex: none; }
+.pf .disc-side[hidden] { display: none; }
+.pf .disc-side .dp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+.pf .disc-side .dp-head b { color: var(--accent-2); font-size: 15px; }
+.pf .disc-side .dp-head span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pf .disc-side .dp-q { margin: 1px 0 8px; font-size: 12px; line-height: 1.4; color: var(--ink-3); }
+.pf .disc-side .dp-imgs { display: grid; gap: 10px; }
+.pf .disc-side .dp-imgs.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.pf .disc-side figure { display: block; width: auto; margin: 0; }
+.pf .disc-side figcaption { max-width: none; margin: 0 0 3px; font-size: 12px; line-height: 1.35; font-style: normal; font-weight: 700; text-align: left; color: var(--ink); }
+.pf .disc-side img { display: block; width: 100%; height: auto; background: #f1eef7; }
+.pf .disc-side .cb { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; margin-top: 4px;
+  font-size: 11px; line-height: 1.3; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pf .disc-side .cb i { height: 5px; border-radius: 3px; }
+.pf .disc-side .dp-note { min-height: 1.4em; margin-top: 6px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
 @media (max-width: 760px) {
-  .pf .disc-pop { position: static; display: none; width: auto !important; max-width: none; margin-top: 8px; }
-  .pf .disc-pop.on { display: block; }
+  .pf .disc-stage { display: block; }
+  .pf .disc-side { width: auto !important; margin: 6px 0 14px; }
+  .pf .disc-side .dp-imgs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 }
 /* v4 tables in a problem definition */
 .pf .definition figure.table-wrap { margin: 16px 0 20px; }

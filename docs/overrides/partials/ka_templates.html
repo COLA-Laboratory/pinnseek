@@ -1,0 +1,103 @@
+{#- The detail panels of the KF replay (ka.js reads them by id) -#}
+    <template id="ka-tpl-task">
+      <p class="kp-kicker">Task package</p><h3 id="ka-panel-title">What the agent is given</h3>
+      <div class="pfh-math" data-tex="\mathcal{T}=(D,\,s_0,\,Z,\,E)"></div>
+      <dl class="kp-dl">
+        <div><dt>D</dt><dd>The description: the equations, the domain, the boundary and initial conditions, the scoring, the software environment and the training time, in seven fixed sections.</dd></div>
+        <div><dt>s<sub>0</sub></dt><dd>The standard PINN, a runnable program whose header fixes the constants of the problem and the training time &tau;.</dd></div>
+        <div><dt>Z</dt><dd>The public files: the input data of the problem, such as initial fields, coefficient grids and geometries. The reference solution is excluded.</dd></div>
+        <div><dt>E</dt><dd>The evaluation tool, which runs full evaluations, smoke tests and diagnostics and supplies the scoring points <i>X</i> to the prediction function.</dd></div>
+      </dl>
+      <p>The reference solution is not part of the task package. Before a run starts, the package passes automatic checks of its structure, an end-to-end rehearsal on the CPU and a measurement of <i>s</i><sub>0</sub>.</p>
+      <p class="kp-sub">In the run shown: KF, the Kolmogorov flow</p>
+      <dl class="kp-dl kp-ex">
+        <div><dt>Equation</dt><dd>2D unsteady incompressible Navier&ndash;Stokes with the forcing 2&thinsp;sin(4&pi;<i>y</i>), <i>Re</i> = 2000</dd></div>
+        <div><dt>Domain</dt><dd><i>t</i> &isin; [0, 0.75] on the unit square, periodic in <i>x</i> and <i>y</i></dd></div>
+        <div><dt>Scoring</dt><dd>relative <i>L</i><sup>2</sup> error of the velocity (<i>u</i>, <i>v</i>) on 16 snapshots of a 128 &times; 128 grid</dd></div>
+        <div><dt>Time</dt><dd>300 s of training per candidate</dd></div>
+      </dl>
+    </template>
+
+    <template id="ka-tpl-field">
+      <p class="kp-kicker">Incumbent field</p><h3 id="ka-panel-title">KF: the Kolmogorov flow</h3>
+      <p>The unsteady incompressible Navier&ndash;Stokes equations with the Kolmogorov forcing 2&thinsp;sin(4&pi;<i>y</i>) on the <i>x</i>-momentum, on the unit square with periodic boundaries.</p>
+      <div class="pfh-math" data-tex="\begin{aligned}u_t+u\,u_x+v\,u_y&=-p_x+\nu\,(u_{xx}+u_{yy})+2\sin(4\pi y)\\v_t+u\,v_x+v\,v_y&=-p_y+\nu\,(v_{xx}+v_{yy})\\u_x+v_y&=0\end{aligned}"></div>
+      <dl class="kp-dl kp-ex">
+        <div><dt>Viscosity</dt><dd><i>&nu;</i> = 1/<i>Re</i>, <i>Re</i> = 2000</dd></div>
+        <div><dt>Domain</dt><dd>(<i>t</i>, <i>x</i>, <i>y</i>) &isin; [0, 0.75] &times; [0, 1]<sup>2</sup>, periodic in <i>x</i> and <i>y</i> for <i>u</i>, <i>v</i>, <i>p</i> and all their derivatives</dd></div>
+        <div><dt>Initial</dt><dd>the reference velocity at <i>t</i> = 0 on a uniform 256 &times; 256 grid</dd></div>
+        <div><dt>Scoring</dt><dd>relative <i>L</i><sup>2</sup> error of (<i>u</i>, <i>v</i>) at the 16 times <i>t</i> = 0, 0.05, &hellip;, 0.75 on a 128 &times; 128 subsample of that grid</dd></div>
+        <div><dt>Time</dt><dd>300 s of training per candidate</dd></div>
+      </dl>
+      <p>The field shows the vorticity <span class="pfh-math-i" data-tex="\omega=v_x-u_y"></span> of the incumbent at <i>t</i> = 0.75, the last time of the problem, on the scale from &minus;32 to 32 of Fig. 1; the error is computed from both velocity components over 16 times. The problem and its reference solution follow APTS. A pseudo-spectral solution from the same initial velocity differs from the reference by a relative error of 0.016.</p>
+      <p class="kp-more"><a href="{{ 'problems/kf.html' | url }}">The problem page of KF &rarr;</a></p>
+    </template>
+
+    <template id="ka-tpl-agent">
+      <p class="kp-kicker">Coding agent</p><h3 id="ka-panel-title">Agency: the policy decides</h3>
+      <div class="pfh-math" data-tex="a_t\sim\pi(\,\cdot\mid\chi,h_t)"></div>
+      <p>Each round starts a new coding agent that follows the charter &chi; with a GPU budget <i>b</i>. A round inherits nothing from earlier rounds except the files of the run. PINNSeek fixes the task, the literature base, the charter, the budget, the actions available to the agent and the order of the rounds. The policy decides everything else:</p>
+      <ul class="kp-ul">
+        <li>the parent of the round, which may be any earlier candidate rather than the incumbent;</li>
+        <li>the notes it reads, and the earlier summaries and programs it consults;</li>
+        <li>what each candidate changes, from one hyperparameter to the whole solver;</li>
+        <li>the number, order and seeds of the evaluations, and the share of the budget spent on diagnostics;</li>
+        <li>what the summary of the round passes on to later rounds.</li>
+      </ul>
+      <p>These choices span six actions: knowledge retrieval, failure diagnosis, hypothesis formation, solver redesign, candidate evaluation and experience distillation.</p>
+      <p class="kp-sub">The harness around it</p>
+      <p>The harness coordinates the rounds. For each round, the coding agent starts in the run directory with a prompt that gives the round number and instructs it to read the charter and carry out the round. The remaining budget, the evaluation ledger and the presence of the summary <i>m</i><sub>r</sub> determine whether the round is complete, and the round resumes if at least &tau; of the budget remains. No human designed, edited or selected candidate solvers during the search.</p>
+      <ul class="kp-ul">
+        <li>The charter requires the agent to leave each candidate unchanged after its first full evaluation and to write only in its workspace and in the round summary.</li>
+        <li>By the end of a round, every program in the workspace must have an entry in the ledger of the round. All 4,166 archived programs of the search rounds match entries in their ledgers.</li>
+      </ul>
+      <p class="kp-note">The runs of the paper use Claude Code, with Claude Opus 4.8 on LDC, KS and NACA and Claude Opus 5 on the other 15 problems.</p>
+    </template>
+
+    <template id="ka-tpl-eval">
+      <p class="kp-kicker">Evaluation tool</p><h3 id="ka-panel-title">Three kinds of evaluation</h3>
+      <dl class="kp-dl">
+        <div><dt>full</dt><dd>Runs the training function of a candidate on one GPU with a time limit &tau; and scores its predictions on the CPU.</dd></div>
+        <div><dt>smoke</dt><dd>Runs on the CPU with the training time set to 10 s; it can also score prescribed fields or predictions from saved parameters. No GPU cost.</dd></div>
+        <div><dt>diag</dt><dd>Runs a program written by the agent on one GPU with a time limit &tau; and returns its output without a score.</dd></div>
+      </dl>
+      <p>Reading, writing and smoke tests cost no GPU time. Full evaluations and diagnostics are charged their wall time, failed runs included:</p>
+      <div class="pfh-math" data-tex="W_r=\sum_{\ell\in\mathcal{L}_r,\ \kappa(\ell)\ne\mathrm{smoke}} w(\ell)"></div>
+      <p>The tool accepts a GPU job only while the budget counter is below the nominal budget <i>b</i> = <i>B</i>/<i>R</i> of the round, so <i>W</i><sub>r</sub> can exceed <i>b</i>.</p>
+      <p>Before a full evaluation the tool checks that the candidate keeps the line of the standard header that sets &tau;. Under a file lock it reserves &tau;, runs the training function in a child process that sees one GPU, stops it at &tau; and replaces the reservation with the measured wall time.</p>
+    </template>
+
+    <template id="ka-tpl-score">
+      <p class="kp-kicker">Error evaluation</p><h3 id="ka-panel-title">Scoring against the reference</h3>
+      <div class="pfh-math" data-tex="\varepsilon(s,\xi)=\frac{\lVert u_{\theta_s(\xi)}(X)-u^{\mathrm{ref}}(X)\rVert_2}{\lVert u^{\mathrm{ref}}(X)\rVert_2}"></div>
+      <ul class="kp-ul">
+        <li>The evaluation tool passes only the trained parameters and the scoring points <i>X</i> to the prediction function of the candidate.</li>
+        <li>It compares the prediction with the reference solution using the metric of the task, returns the error and appends the record to the ledger of the round.</li>
+        <li>The charter prohibits the agent from reading the reference files. The released framework also provides a separate service that scores predictions without executing candidate code, with a default limit of 256 scores per round.</li>
+        <li>For 19 of the 22 runs, the saved parameters of the best full evaluation, rescored against the original reference, reproduce the logged error to within 10<sup>&minus;8</sup>.</li>
+      </ul>
+    </template>
+
+    <template id="ka-tpl-inc">
+      <p class="kp-kicker">Incumbent</p><h3 id="ka-panel-title">The best solver so far</h3>
+      <div class="pfh-math" data-tex="\ell_r^{\star}\in\operatorname*{arg\,min}_{\ell\in\mathcal{V}_{\le r}}\varepsilon(\ell),\qquad s_r^{\star}=s(\ell_r^{\star})"></div>
+      <p>After every round, the incumbent is the program with the lowest recorded error among the full evaluations so far that returned a finite error, whatever the seed. The run returns the incumbent of its last round as its discovered solver.</p>
+      <p>In the run shown, the standard PINN of round 0 has an error of 1.06. Round 1 lowers it to 0.840, round 2 to 0.131, and round 6 sets the incumbent at 0.0149, which the later rounds do not improve. The field beside the loop is the vorticity of the incumbent at the last time.</p>
+    </template>
+
+    <template id="ka-tpl-conv">
+      <p class="kp-kicker">Convergence curve</p><h3 id="ka-panel-title">Every evaluation of the run</h3>
+      <p>Each dot is one full evaluation of a candidate, placed in the round that made it, and the line is the lowest error found so far. A run affords on the order of 10<sup>2</sup> full evaluations; the run shown makes 235 over its eleven rounds.</p>
+      <p>The error falls in a few large steps, each when a technique enters the solver, as marked in Fig. 1c: a separable network, a weak-form residual, a higher rank and time marching.</p>
+    </template>
+
+    <template id="ka-tpl-ke">
+      <p class="kp-kicker">Experience base</p><h3 id="ka-panel-title">The memory of the discovery</h3>
+      <div class="pfh-math" data-tex="\mathcal{K}_E^{(r)}=\mathcal{K}_E^{(r-1)}\cup\{m_r\}\cup\mathcal{C}_r\cup\mathcal{L}_r,\qquad m_r=(\delta_r,\,T_r,\,F_r)"></div>
+      <dl class="kp-dl">
+        <div><dt>&delta;<sub>r</sub></dt><dd>The direction: the parent from which the round starts and the reasons for its line of attack.</dd></div>
+        <div><dt>T<sub>r</sub></dt><dd>The table of the changes tested, their errors and training step counts, which may group repeated evaluations of a candidate.</dd></div>
+        <div><dt>F<sub>r</sub></dt><dd>The findings: what works, what fails and why, and what later rounds should drop or pursue.</dd></div>
+      </dl>
+      <p>With the summaries, the experience base holds the programs <span class="pfh-math-i" data-tex="\mathcal{C}_r"></span> with their saved parameters and diagnostic outputs, and the ledger <span class="pfh-math-i" data-tex="\mathcal{L}_r"></span> of evaluation records, which later rounds read and build on. The summaries of the run shown:</p>
+    </template>

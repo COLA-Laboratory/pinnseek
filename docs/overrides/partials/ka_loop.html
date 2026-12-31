@@ -1,0 +1,32 @@
+{#- The replay of the KF search (ka.js, home.css); used by home.html and v2.html -#}
+      {% include "partials/pf_how.html" %}
+
+      <div class="pfh-ka-stage">
+        <div class="pfh-ka-grid">
+          <svg id="ka-loop" viewBox="24 50 1350 688" role="img" aria-label="The discovery loop of PINNSeek on the Kolmogorov flow: the coding agent reads the task, the literature base and the experience base, evaluates candidates through the evaluation tool and the score service, and writes a summary into the experience base"></svg>
+          <div class="pfh-ka-mwin ka-hit" data-panel="ke" tabindex="0" role="button" aria-label="Summaries of the experience base: details">
+              <p class="pfh-ka-st">Summaries <span>last 3</span></p>
+              <ol class="pfh-ka-log" id="ka-log"></ol>
+            </div>
+          <div class="pfh-ka-field ka-hit" data-panel="field" tabindex="0" role="button" aria-label="Incumbent field: the problem and its equations">
+              <p class="pfh-ka-st">Incumbent field</p>
+              <p class="pfh-ka-ss">Kolmogorov flow, <i>&omega;</i> at <i>t</i> = 0.75</p>
+              <div class="pfh-ka-img"><img id="ka-fimg" alt="Vorticity of the incumbent solver at t = 0.75" width="384" height="384"></div>
+              <div class="pfh-ka-cbar"><i></i><span id="ka-vmin"></span><span>0</span><span id="ka-vmax"></span></div>
+            </div>
+        </div>
+        <div class="pfh-ka-ctl">
+          <div class="pfh-ka-ctl-left"><button type="button" class="pfh-ka-btn" id="ka-restart" aria-label="Play from the start" title="Play from the start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h2v11H3zM13.5 2.5v11L6 8z"/></svg></button>
+          <button type="button" class="pfh-ka-btn" id="ka-play" aria-label="Pause" title="Play or pause"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11L13.5 8z"/></svg></button>
+          <div class="pfh-ka-speed" role="group" aria-label="Playback speed"><button type="button" data-speed="0.5" aria-pressed="false">0.5&times;</button><button type="button" data-speed="1" aria-pressed="false">1&times;</button><button type="button" data-speed="2" class="on" aria-pressed="true">2&times;</button></div>
+            <details class="pfh-ka-dl" id="ka-dl"><summary class="pfh-ka-btn" aria-label="Download the loop as a video or a GIF" title="Download"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5h2v6.6l2.4-2.4 1.4 1.4L8 11.9 3.2 7.1l1.4-1.4L7 8.1zM2.5 13h11v1.8h-11z"/></svg></summary>
+            <div class="pfh-ka-dl-menu"><a href="{{ 'assets/home/pinnseek-discovery-loop.mp4' | url }}" download="pinnseek-discovery-loop.mp4"><b>MP4</b><span>1920 &times; 1002 &middot; 1.4 MB</span></a><a href="{{ 'assets/home/pinnseek-discovery-loop.gif' | url }}" download="pinnseek-discovery-loop.gif"><b>GIF</b><span>1440 &times; 752 &middot; 6.7 MB</span></a></div></details></div>
+            {#- sizes as written by website/tools/loop_gif.py (2026-10-27); update them when the loop is recorded again #}
+          <div class="pfh-ka-track"><input type="range" id="ka-seek" min="2600" max="28600" step="10" value="2600" aria-label="Position in the discovery run"><div class="pfh-ka-ticks" id="ka-ticks" aria-hidden="true"></div></div>
+        </div>
+        <div class="pfh-ka-panel" id="ka-panel" hidden role="region" aria-labelledby="ka-panel-title">
+          <button type="button" class="pfh-ka-close" aria-label="Close the details">&times;</button>
+          <div class="pfh-ka-panel-body" id="ka-panel-body"></div>
+        </div>
+      </div>
+      <p class="pfh-ka-hint">The KF search of Fig. 1b,c, replayed from its records. Click any part for its details.</p>

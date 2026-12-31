@@ -1,5 +1,5 @@
 site_name: PINNSeek
-site_description: Knowledge-centric agent system for autonomous discovery of physics-informed neural network solvers
+site_description: A coding agent designs physics-informed neural solvers for reuse across conditions
 site_url: https://colalab.ai/pinnseek/
 docs_dir: content
 site_dir: .build/site

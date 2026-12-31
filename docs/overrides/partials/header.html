@@ -1,6 +1,6 @@
 {#-
   Header of mkdocs-material 9.7.7 (requirements.txt), with one change: the site name links to the home page, as the
-  logo does (author, 2026-10-23). Since the logo holds the name, theme.css hides that text (2026-11-05). The site sets no
+  logo does (author, 2026-10-23); "Apply for a trial" sits in the header row on every page (author, 2026-12-30). Since the logo holds the name, theme.css hides that text (2026-11-05). The site sets no
   repo_url, so no repository link shows. Compare with the partial of the installed version when Material is upgraded.
 -#}
 {% set class = "md-header" %}
@@ -48,6 +48,9 @@
     {% endif %}
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
+    {% endif %}
+    {% if config.extra.apply_url %}
+      <div class="md-header__trial"><a href="{{ config.extra.apply_url }}" target="_blank" rel="noopener" aria-label="Apply for a trial">Apply<span class="md-header__trial-more"> for a trial</span></a></div>
     {% endif %}
     {% if "material/search" in config.plugins %}
       {% set search = config.plugins["material/search"] | attr("config") %}
