@@ -766,10 +766,10 @@
 
   /* ---------------------------------------------------------------- ablations */
   function initAbl(root, base) {
-    var COL = {full: EMBER, nokb1: INK2, pdfkb: STEEL, kbcore: SAND, "1block": STEEL, dr: SAND, era: INK2};
+    var COL = {full: EMBER, nokb1: INK2, pdfkb: STEEL, kbcore: SAND, "1block": STEEL, dr: SAND, era: INK2, v3: "#9a948a", v1: "#9a948a"};
     var NAME = {full: "PINNSeek", nokb1: "Without the literature base", pdfkb: "PDF files instead of notes",
                 kbcore: "Without the cited notes", "1block": "A single round with the whole budget",
-                dr: "Claude Code with web search", era: "Tree search of ERA"};
+                dr: "Claude Code deep research", era: "Tree search of ERA", v3: "Round summaries hidden", v1: "Parent chosen by rule"};
     return getJSON(base, "abl.json").then(function (D) {
       root.innerHTML = "";
       var group = "knowledge", task = "ldc";
