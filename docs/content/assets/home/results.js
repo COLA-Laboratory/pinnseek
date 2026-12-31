@@ -938,7 +938,7 @@
 
   function cylView(D, B, base, hover) {
     var C = D.cyl, el = h("div", {"class": "ap-view"}), k0 = 0, ratio = ((C.x[1] - C.x[0]) / (C.y[1] - C.y[0])).toFixed(3);
-    var maps = [mapBox("CFD reference", ratio), mapBox("Discovered PINN solver", ratio)], grid = h("div", {"class": "pfh-maps-col"}, maps);
+    var maps = [mapBox("CFD reference", ratio), mapBox("Discovered PINN solver", ratio)], grid = h("div", {"class": "pfh-maps-col ap-cyl"}, maps);
     function after(ctx, W, H) {
       var sx = W / (C.x[1] - C.x[0]), sy = H / (C.y[1] - C.y[0]);
       ctx.beginPath(); ctx.arc((C.circle[0] - C.x[0]) * sx, H - (C.circle[1] - C.y[0]) * sy, C.circle[2] * sx, 0, 2 * Math.PI);
@@ -959,7 +959,7 @@
     el.appendChild(story("Three shedding cycles, with lift close to an independent computation",
       "All six extrema of the lift coefficient are within 5% of the FEATFLOW values. The kinks in the curve coincide with the boundaries of the 16 time windows."));
     el.appendChild(grid);
-    el.appendChild(h("div", {"class": "pfh-fig-row"}, [pl, cbar(DIV, "−45", "45", "Vorticity")]));
+    el.appendChild(h("div", {"class": "pfh-fig-row ap-cyl"}, [pl, cbar(DIV, "−45", "45", "Vorticity")]));
     el.appendChild(h("div", {"class": "ap-lift"}, [h("b", {"class": "dc-title", text: "Lift coefficient"}),
       keyRow([["ln", "Discovered PINN solver"], ["dot", "CFD reference"], ["ff", "FEATFLOW"]]), hosts[0]]));
     el.appendChild(h("div", {"class": "ap-lift"}, [h("b", {"class": "dc-title", html: "Cross-stream velocity at the marked points"}), h("div", {"class": "ab-curves ap-probes"}, [hosts[1], hosts[2]])]));
