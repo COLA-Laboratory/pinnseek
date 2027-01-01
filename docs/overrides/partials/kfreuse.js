@@ -1,47 +1,36 @@
-/* The reuse animation under the replay: predictions of the KF design retrained for five new conditions,
-   t = 0 ... 0.75 in 76 frames played in step on every tile, neighbouring frames blended, looping while in view. */
+/* The reuse animation under the replay: videos of the predictions of the KF design retrained for five new conditions,
+   t = 0 ... 0.75, played in step while the panel is in view; at the end the last field rests, then all start again. */
 (function () {
-  var root = document.getElementById("pfh-rx");
-  if (!root || !root.querySelector(".pfh-rx-tile canvas")) return;   // still fields: nothing to play
-  var N = +root.getAttribute("data-frames"), COLS = +root.getAttribute("data-cols"), TS = JSON.parse(root.getAttribute("data-t"));
-  var FRAME_MS = 90, HOLD_MS = 1400, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var tiles = [].map.call(root.querySelectorAll(".pfh-rx-tile"), function (d) {
-    var c = d.querySelector("canvas"), img = new Image();
-    var t = { c: c, g: c.getContext("2d"), img: img, ok: false };
-    img.onload = function () { t.ok = true; draw(T); };
-    if (d.getAttribute("data-src")) img.src = d.getAttribute("data-src");   // no source: a blank tile
-    return t;
-  });
-  var tTxt = document.getElementById("pfh-rx-t"), fill = document.getElementById("pfh-rx-fill");
-  var T = reduce ? (N - 1) * FRAME_MS : 0, last = null, inView = false, hold = 0;
-  function draw(T) {
-    var x = Math.min(T / FRAME_MS, N - 1), i = Math.floor(x), f = x - i, j = Math.min(i + 1, N - 1);
-    tiles.forEach(function (t) {
-      if (!t.ok) return;
-      var w = t.c.width, s = t.img.width / COLS;
-      t.g.globalAlpha = 1; t.g.drawImage(t.img, (i % COLS) * s, Math.floor(i / COLS) * s, s, s, 0, 0, w, w);
-      if (f > 0.01) { t.g.globalAlpha = f; t.g.drawImage(t.img, (j % COLS) * s, Math.floor(j / COLS) * s, s, s, 0, 0, w, w); }
+  var root = document.getElementById("pfh-rx"), vs = root ? [].slice.call(root.querySelectorAll(".pfh-rx-tile video")) : [];
+  if (!vs.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // the posters show the field at t = 0.75
+  var HOLD_MS = 1400, fill = document.getElementById("pfh-rx-fill"), inView = false, held = false, going = false, rest = 0, raf = 0;
+  function play(v) {
+    v.muted = true;
+    var q = v.play();
+    if (q) q.catch(function (e) { if (e.name === "NotAllowedError") v.load(); });      // autoplay refused: back to the poster
+  }
+  function restart() { clearTimeout(rest); rest = 0; vs.forEach(function (v) { if (v.readyState) v.currentTime = 0; }); if (going) vs.forEach(play); }
+  function bar() {
+    raf = 0; if (!going) return;
+    var v = vs[0]; if (fill && v.duration) fill.style.width = (100 * v.currentTime / v.duration).toFixed(2) + "%";
+    raf = requestAnimationFrame(bar);
+  }
+  function update() {
+    var go = inView && !held; if (go === going) return;
+    going = go;
+    if (!go) { clearTimeout(rest); rest = 0; vs.forEach(function (v) { v.pause(); }); return; }
+    if (vs.every(function (v) { return v.ended; })) restart(); else vs.forEach(function (v) { if (!v.ended) play(v); });
+    if (!raf) raf = requestAnimationFrame(bar);
+  }
+  vs.forEach(function (v) {
+    v.addEventListener("ended", function () {
+      if (going && !rest && vs.every(function (o) { return o.ended || o.error; })) rest = setTimeout(restart, HOLD_MS);
     });
-    if (tTxt) tTxt.textContent = TS[f > 0.5 ? j : i].toFixed(2);   // the readout was removed from the panel
-    fill.style.width = (100 * x / (N - 1)).toFixed(2) + "%";
-  }
-  function tick(now) {
-    if (!inView) { last = null; return; }
-    var dt = last == null ? 0 : Math.min(now - last, 100); last = now;
-    var END = (N - 1) * FRAME_MS;
-    if (T < END) T = Math.min(END, T + dt);
-    else if ((hold += dt) > HOLD_MS) { T = 0; hold = 0; }
-    draw(T);
-    requestAnimationFrame(tick);
-  }
-  draw(T);
-  window.kfReuse = { restart: function () { T = 0; hold = 0; draw(T); } };
-  if (reduce) return;
-  new IntersectionObserver(function (es) {
-    var v = es[0].isIntersecting;
-    if (v && !inView) { inView = true; requestAnimationFrame(tick); }
-    inView = v;
-  }, { threshold: 0.2 }).observe(root);
+  });
+  function load() { vs.forEach(function (v) { v.preload = "auto"; }); }                // after the page itself
+  if (document.readyState === "complete") load(); else addEventListener("load", load);
+  window.kfReuse = { restart: restart, hold: function (h) { held = h; update(); } };   // hold: the panel is still hidden in the play below
+  new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; update(); }, { threshold: 0.2 }).observe(root);
 })();
 
 /* Wide screens, scrolling down from the top: the replay stays pinned in view while the page scrolls on; its best solver
@@ -81,7 +70,8 @@
     GAP = panel.getBoundingClientRect().top - loop.getBoundingClientRect().bottom;   // the stacked layout the play ends in
     on = mq.matches && !done;
     pin.classList.toggle("on", on);
-    if (!on) { pin.style.height = ""; stage.style.top = ""; loop.style.cssText = ""; rx.style.cssText = ""; if (panel) panel.style.cssText = "";
+    if (!on) { if (window.kfReuse) window.kfReuse.hold(false);
+               pin.style.height = ""; stage.style.top = ""; loop.style.cssText = ""; rx.style.cssText = ""; if (panel) panel.style.cssText = "";
                over4.forEach(function (d) { d.style.cssText = ""; }); if (solver) solver.classList.remove("reveal", "fx"); return; }
     var h = stage.offsetHeight, vh = innerHeight, head = 64;
     pin.style.height = (h + DIST * vh) + "px";
@@ -170,8 +160,8 @@
     rx.style.transform = "translate(-50%, -50%) translateY(" + (40 * (1 - k)).toFixed(1) + "px) scale(" + (0.97 + 0.03 * k).toFixed(4) + ")";
     rx.style.pointerEvents = k > 0.5 ? "" : "none";
     morph(p, seg(p, 0.408, 0.42));                           // the card is complete before the overlay fades, so nothing dims
-    if (f > 0.6 && !shown) { shown = true; if (window.kfReuse) window.kfReuse.restart(); }
-    if (f < 0.2) shown = false;
+    if (f > 0.05 && !shown) { shown = true; if (window.kfReuse) { window.kfReuse.restart(); window.kfReuse.hold(false); } }
+    if (f <= 0) { shown = false; if (window.kfReuse) window.kfReuse.hold(true); }
   }
   function finish() {                                        // switch to the stacked layout, keeping the panel where it is
     var before = panel.getBoundingClientRect().top;
