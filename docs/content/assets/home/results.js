@@ -546,7 +546,7 @@
         (small ? lay.map(function (l) { return [l]; }) : [lay]).forEach(function (part) {
           var y0 = part[0].top + T;
           part.forEach(function (l) {
-            var lo = Math.log10(l.t[0] === "ldc" ? .0095 : .0029), hi = Math.log10(key === "again" ? 4.6 : 1.25);
+            var lo = Math.log10(l.t[0] === "ldc" ? .0095 : .0018), hi = Math.log10(key === "again" ? 4.6 : 1.25);
             l.x = function (v) { return l.a + (Math.log10(v) - lo) / (hi - lo) * (l.b - l.a - 8); };
             S("text", {x: l.a, y: y0 - 11, "class": "dc-col"}, svg, l.t[1]);
             for (var e = 0; e >= lo; e--) {
